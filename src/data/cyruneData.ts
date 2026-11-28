@@ -32,7 +32,7 @@ export interface FaqItem {
 
 export const BRAND = {
   name: 'Cyrune',
-  email: 'hello@cyrunecreative.com',
+  email: 'Cyrunecreative.team1@gmail.com',
   domain: 'https://cyrunecreative.com',
   oneLiner:
     'A team of five AI assistants, called Cookies, that reply to every customer enquiry within about a minute, book appointments and follow up, while the owner stays in control from their phone.',

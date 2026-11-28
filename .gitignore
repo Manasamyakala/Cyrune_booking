@@ -12,3 +12,4 @@ dist-server/
 *.log
 .DS_Store
 Thumbs.db
+local-leads.json

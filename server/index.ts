@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import nodemailer, { type Transporter } from 'nodemailer';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
@@ -15,7 +16,7 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = Number(process.env.PORT || 8787);
 const IS_PROD = process.env.NODE_ENV === 'production';
-const CYRUNE_NOTIFY_EMAIL = process.env.CYRUNE_NOTIFY_EMAIL?.trim() || 'hello@cyrunecreative.com';
+const CYRUNE_NOTIFY_EMAIL = process.env.CYRUNE_NOTIFY_EMAIL?.trim() || 'Cyrunecreative.team1@gmail.com';
 const SMTP_FROM = process.env.SMTP_FROM?.trim() || `Cyrune <${CYRUNE_NOTIFY_EMAIL}>`;
 
 app.set('trust proxy', 1);
@@ -72,10 +73,14 @@ const contactLimiter = rateLimit({
 
 let supabaseClient: SupabaseClient | null = null;
 function getSupabaseClient(): SupabaseClient | null {
-  const url = process.env.SUPABASE_URL?.trim();
+  let url = process.env.SUPABASE_URL?.trim();
   const serviceKey = process.env.SUPABASE_SERVICE_KEY?.trim();
   if (!url || !serviceKey || serviceKey === 'your-supabase-service-role-key-here') {
     return null;
+  }
+  // When running outside Docker (`npm run dev`), rewrite internal Docker hostname to localhost:8000
+  if (!IS_PROD && url.includes('cyrune-supabase-gateway')) {
+    url = url.replace('cyrune-supabase-gateway', '127.0.0.1');
   }
   if (!supabaseClient) {
     supabaseClient = createClient(url, serviceKey, {
@@ -86,6 +91,50 @@ function getSupabaseClient(): SupabaseClient | null {
     });
   }
   return supabaseClient;
+}
+
+const LOCAL_LEADS_PATH = path.resolve(__dirname, '../local-leads.json');
+
+interface LocalLeadRecord {
+  booking_ref: string;
+  lead_type: 'contact' | 'demo';
+  name: string;
+  business_name: string;
+  industry: string;
+  phone: string;
+  email: string;
+  message: string;
+  preferred_slot_ist: string | null;
+  consent: boolean;
+  email_status: string;
+  source_page: string;
+  created_at: string;
+}
+
+function readLocalLeads(): LocalLeadRecord[] {
+  try {
+    if (!fs.existsSync(LOCAL_LEADS_PATH)) return [];
+    const raw = fs.readFileSync(LOCAL_LEADS_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as LocalLeadRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalLead(lead: LocalLeadRecord): void {
+  const existing = readLocalLeads();
+  existing.push(lead);
+  fs.writeFileSync(LOCAL_LEADS_PATH, JSON.stringify(existing, null, 2));
+}
+
+function updateLocalLeadEmailStatus(bookingRef: string, emailStatus: string): void {
+  const existing = readLocalLeads();
+  const idx = existing.findIndex((item) => item.booking_ref === bookingRef);
+  if (idx >= 0) {
+    existing[idx].email_status = emailStatus;
+    fs.writeFileSync(LOCAL_LEADS_PATH, JSON.stringify(existing, null, 2));
+  }
 }
 
 function getMailTransporter(): Transporter | null {
@@ -244,7 +293,7 @@ async function sendBookingEmails(lead: {
   const isDemo = lead.leadType === 'demo';
   const submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST';
 
-  // 1. Send form details to Cyrune team inbox (hello@cyrunecreative.com)
+  // 1. Send form details to Cyrune team inbox (Cyrunecreative.team1@gmail.com)
   let teamEmailSent = false;
   let visitorEmailSent = false;
   const errors: string[] = [];
@@ -414,30 +463,40 @@ app.get('/api/health', (_req: Request, res: Response) => {
 // Return already-booked demo slots so visitors cannot double-book the same slot
 app.get('/api/demo-slots', async (_req: Request, res: Response) => {
   const supabase = getSupabaseClient();
-  if (!supabase) {
-    res.json({ bookedSlots: [] });
-    return;
-  }
-  const { data, error } = await supabase
-    .from('website_leads')
-    .select('preferred_slot_ist')
-    .eq('lead_type', 'demo')
-    .not('preferred_slot_ist', 'is', null);
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('website_leads')
+      .select('preferred_slot_ist')
+      .eq('lead_type', 'demo')
+      .not('preferred_slot_ist', 'is', null);
 
-  if (error) {
+    if (!error) {
+      const bookedSlots = Array.from(
+        new Set(
+          (data || [])
+            .map((row: { preferred_slot_ist: string | null }) => row.preferred_slot_ist)
+            .filter((s): s is string => Boolean(s))
+        )
+      );
+      res.json({ bookedSlots });
+      return;
+    }
     console.error('[Booked Slots Lookup Error]', error.message);
-    res.json({ bookedSlots: [] });
+  }
+
+  if (!IS_PROD) {
+    const localSlots = Array.from(
+      new Set(
+        readLocalLeads()
+          .filter((r) => r.lead_type === 'demo' && r.preferred_slot_ist)
+          .map((r) => r.preferred_slot_ist as string)
+      )
+    );
+    res.json({ bookedSlots: localSlots });
     return;
   }
 
-  const bookedSlots = Array.from(
-    new Set(
-      (data || [])
-        .map((row: { preferred_slot_ist: string | null }) => row.preferred_slot_ist)
-        .filter((s): s is string => Boolean(s))
-    )
-  );
-  res.json({ bookedSlots });
+  res.json({ bookedSlots: [] });
 });
 
 app.post('/api/contact', contactLimiter, async (req: Request, res: Response) => {
@@ -494,17 +553,36 @@ app.post('/api/contact', contactLimiter, async (req: Request, res: Response) => 
     }
 
     const supabase = getSupabaseClient();
+    let useLocalFallback = false;
 
     // Prevent double-booking the exact same 30-min demo slot
     if (supabase && leadType === 'demo') {
-      const { data: existing } = await supabase
+      const { data: existing, error: lookupError } = await supabase
         .from('website_leads')
         .select('id')
         .eq('lead_type', 'demo')
         .eq('preferred_slot_ist', preferredSlotIst)
         .limit(1);
 
-      if (existing && existing.length > 0) {
+      if (lookupError && !IS_PROD) {
+        useLocalFallback = true;
+      } else if (existing && existing.length > 0) {
+        const reason = `The slot "${preferredSlotIst}" is already booked. Please choose another time.`;
+        await sendRejectionEmail(email, name, preferredSlotIst, reason);
+        res.status(409).json({
+          status: 'rejected',
+          rejectionEmailSent: Boolean(getMailTransporter()),
+          error: reason,
+        });
+        return;
+      }
+    }
+
+    if ((!supabase || useLocalFallback) && !IS_PROD && leadType === 'demo') {
+      const takenLocally = readLocalLeads().some(
+        (r) => r.lead_type === 'demo' && r.preferred_slot_ist === preferredSlotIst
+      );
+      if (takenLocally) {
         const reason = `The slot "${preferredSlotIst}" is already booked. Please choose another time.`;
         await sendRejectionEmail(email, name, preferredSlotIst, reason);
         res.status(409).json({
@@ -517,30 +595,51 @@ app.post('/api/contact', contactLimiter, async (req: Request, res: Response) => 
     }
 
     const bookingRef = generateBookingRef();
+    const leadRecord: LocalLeadRecord = {
+      booking_ref: bookingRef,
+      lead_type: leadType,
+      name,
+      business_name: businessName,
+      industry,
+      phone,
+      email,
+      message,
+      preferred_slot_ist: preferredSlotIst || null,
+      consent: leadType === 'demo' ? true : consent,
+      email_status: 'pending',
+      source_page: '/book-demo',
+      created_at: new Date().toISOString(),
+    };
 
-    if (supabase) {
+    if (supabase && !useLocalFallback) {
       const { error: dbError } = await supabase.from('website_leads').insert({
-        booking_ref: bookingRef,
-        lead_type: leadType,
-        name,
-        business_name: businessName,
-        industry,
-        phone,
-        email,
-        message,
-        preferred_slot_ist: preferredSlotIst || null,
-        consent: leadType === 'demo' ? true : consent,
-        email_status: 'pending',
-        source_page: '/book-demo',
+        booking_ref: leadRecord.booking_ref,
+        lead_type: leadRecord.lead_type,
+        name: leadRecord.name,
+        business_name: leadRecord.business_name,
+        industry: leadRecord.industry,
+        phone: leadRecord.phone,
+        email: leadRecord.email,
+        message: leadRecord.message,
+        preferred_slot_ist: leadRecord.preferred_slot_ist,
+        consent: leadRecord.consent,
+        email_status: leadRecord.email_status,
+        source_page: leadRecord.source_page,
       });
 
       if (dbError) {
         console.error('[Supabase Insert Error]', dbError.message);
-        res.status(500).json({
-          status: 'rejected',
-          error: `Could not save your booking right now. Please email ${CYRUNE_NOTIFY_EMAIL}.`,
-        });
-        return;
+        if (!IS_PROD) {
+          console.warn('[Dev Mode] Supabase unreachable; saving lead to local-leads.json instead.');
+          useLocalFallback = true;
+          writeLocalLead(leadRecord);
+        } else {
+          res.status(500).json({
+            status: 'rejected',
+            error: `Could not save your booking right now. Please email ${CYRUNE_NOTIFY_EMAIL}.`,
+          });
+          return;
+        }
       }
     } else if (IS_PROD) {
       res.status(503).json({
@@ -548,9 +647,12 @@ app.post('/api/contact', contactLimiter, async (req: Request, res: Response) => 
         error: `Lead storage is temporarily unavailable. Please email ${CYRUNE_NOTIFY_EMAIL}.`,
       });
       return;
+    } else {
+      useLocalFallback = true;
+      writeLocalLead(leadRecord);
     }
 
-    // Send confirmation email to visitor AND full form details to hello@cyrunecreative.com
+    // Send confirmation email to visitor AND full form details to Cyrunecreative.team1@gmail.com
     const mailResult = await sendBookingEmails({
       bookingRef,
       leadType,
@@ -570,11 +672,13 @@ app.post('/api/contact', contactLimiter, async (req: Request, res: Response) => 
           ? 'sent_partial'
           : 'not_sent';
 
-    if (supabase) {
+    if (supabase && !useLocalFallback) {
       await supabase
         .from('website_leads')
         .update({ email_status: emailStatusLabel })
         .eq('booking_ref', bookingRef);
+    } else if (!IS_PROD) {
+      updateLocalLeadEmailStatus(bookingRef, emailStatusLabel);
     }
 
     await sendTelegramAlert({

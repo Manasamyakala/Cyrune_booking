@@ -83,8 +83,8 @@ services:
       SMTP_SECURE: ${SMTP_SECURE:-false}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASS: ${SMTP_PASS:-}
-      SMTP_FROM: ${SMTP_FROM:-Cyrune <hello@cyrunecreative.com>}
-      CYRUNE_NOTIFY_EMAIL: ${CYRUNE_NOTIFY_EMAIL:-hello@cyrunecreative.com}
+      SMTP_FROM: ${SMTP_FROM:-Cyrune <Cyrunecreative.team1@gmail.com>}
+      CYRUNE_NOTIFY_EMAIL: ${CYRUNE_NOTIFY_EMAIL:-Cyrunecreative.team1@gmail.com}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
