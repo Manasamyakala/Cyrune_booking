@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cyrune-navy: #101b36;
+    --cyrune-navy-deep: #0b1328;
+    --cyrune-navy-elevated: #172548;
+    --cyrune-gold: #e9cf9f;
+    --cyrune-gold-hover: #f2dfb9;
+    --cyrune-cream: #f7f4ee;
+    --cyrune-ink: #101b36;
+    --cyrune-ink-muted: #4a556d;
+
+    --cookie-nila: #2fd4bd;
+    --cookie-ori: #62b6ea;
+    --cookie-milo: #e9c88f;
+    --cookie-luma: #e59be6;
+    --cookie-tavi: #9d90f2;
+  }
+
+  html {
+    font-family: "Inter Tight", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-serif-italic {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle glass border on dark navy surfaces */
+.navy-card {
+  background: linear-gradient(180deg, rgba(23, 37, 72, 0.72) 0%, rgba(16, 27, 54, 0.92) 100%);
+  border: 1px solid rgba(247, 244, 238, 0.1);
+}
+
+/* Clean warm card on light sections */
+.light-card {
+  background: #ffffff;
+  border: 1px solid rgba(16, 27, 54, 0.09);
+  box-shadow: 0 12px 34px -18px rgba(16, 27, 54, 0.16);
+}
+
+/* Gentle breathing glow on Cookie orbs */
+@keyframes orbPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.orb-glow {
+  animation: orbPulse 4.5s ease-in-out infinite;
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #e9cf9f;
+  outline-offset: 3px;
+}

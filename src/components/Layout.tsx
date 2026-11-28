@@ -1,0 +1,162 @@
+import React, { useState, useEffect } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, ArrowRight } from 'lucide-react';
+import { Logo } from './Logo';
+import { BRAND, NAV_LINKS } from '../data/cyruneData';
+
+interface LayoutProps {
+  children: React.ReactNode;
+}
+
+export const Layout: React.FC<LayoutProps> = ({ children }) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#101B36] text-[#F7F4EE]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#E9CF9F] focus:text-[#101B36] focus:font-semibold"
+      >
+        Skip to content
+      </a>
+
+      {/* Sticky Header */}
+      <header className="sticky top-0 z-40 border-b border-[#F7F4EE]/10 bg-[#101B36]/90 backdrop-blur-md">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 h-18 flex items-center justify-between gap-4">
+          <Link to="/" aria-label="Cyrune home" className="py-1.5">
+            <Logo variant="dark" size="md" />
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) =>
+                  `text-sm font-medium transition-colors ${
+                    isActive ? 'text-[#E9CF9F]' : 'text-[#F7F4EE]/80 hover:text-[#F7F4EE]'
+                  }`
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Desktop Primary CTA */}
+          <div className="hidden md:flex items-center">
+            <Link
+              to="/book-demo"
+              className="inline-flex items-center gap-2 rounded-full bg-[#E9CF9F] px-5 py-2.5 text-sm font-semibold text-[#101B36] hover:bg-[#F2DFB9] transition-colors shadow-sm"
+            >
+              Book a demo
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-2.5">
+            <Link
+              to="/book-demo"
+              className="inline-flex items-center rounded-full bg-[#E9CF9F] px-3.5 py-2 text-xs font-semibold text-[#101B36]"
+            >
+              Book a demo
+            </Link>
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="p-2 rounded-lg border border-[#F7F4EE]/15 text-[#F7F4EE] hover:bg-[#F7F4EE]/10"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobile navigation"
+            className="md:hidden border-t border-[#F7F4EE]/10 bg-[#101B36] px-5 py-5 space-y-2"
+          >
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) =>
+                  `block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#F7F4EE]/10 text-[#E9CF9F]'
+                      : 'text-[#F7F4EE]/85 hover:bg-[#F7F4EE]/5'
+                  }`
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+            <div className="pt-2">
+              <Link
+                to="/book-demo"
+                className="flex items-center justify-center gap-2 w-full rounded-full bg-[#E9CF9F] px-5 py-3 text-sm font-semibold text-[#101B36]"
+              >
+                Book a demo
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      {/* Main Content */}
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
+
+      {/* Consistent Footer across all 8 pages */}
+      <footer className="border-t border-[#F7F4EE]/10 bg-[#0B1328] text-[#F7F4EE]">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+            <div className="space-y-3 max-w-md">
+              <Link to="/" aria-label="Cyrune home">
+                <Logo variant="dark" size="sm" />
+              </Link>
+              <p className="text-sm text-[#F7F4EE]/70 leading-relaxed">
+                Five AI assistants that reply in a minute, book appointments, and keep you in control from your phone.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 text-sm">
+              <a
+                href={`mailto:${BRAND.email}`}
+                className="text-[#E9CF9F] hover:underline font-medium"
+              >
+                {BRAND.email}
+              </a>
+              <div className="flex items-center gap-6 text-[#F7F4EE]/75">
+                <Link to="/privacy" className="hover:text-[#F7F4EE] transition-colors">
+                  Privacy Policy
+                </Link>
+                <Link to="/terms" className="hover:text-[#F7F4EE] transition-colors">
+                  Terms
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 pt-6 border-t border-[#F7F4EE]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#F7F4EE]/55">
+            <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
+            <p>Replies in about a minute. Owner always in control.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
