@@ -13,9 +13,6 @@ Official website for **Cyrune** — a team of five AI assistants (Cookies: Nila,
 
 1. **Install the supabase in docker where the project installed**
 2. **Create `.env`** from `.env.example`:
-   ```bash
-   cp .env.example .env
-   ```
    Set:
    - `SUPABASE_URL` — your Supabase Docker Kong/API URL (e.g. `http://localhost:8000` locally or `http://host.docker.internal:8000` / `http://supabase-kong:8000` from Docker)
    - `SUPABASE_SERVICE_KEY` — your Supabase `service_role` key (server-only, never exposed in browser bundle)
