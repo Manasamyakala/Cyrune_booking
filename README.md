@@ -4,18 +4,14 @@ Official website for **Cyrune** — a team of five AI assistants (Cookies: Nila,
 
 ## Tech Stack
 
-- **Frontend:** React 19 + TypeScript + Vite + React Router + Tailwind CSS + Framer Motion
-- **Backend API:** Node.js + Express (`server/index.ts`) handling `/api/contact`, rate limiting, Turnstile verification, security headers, Supabase persistence, and Telegram lead alerts
-- **Database:** Supabase (Docker / Self-hosted or Cloud) via `website_leads` table
+- **Frontend:** React 19 + Tailwind CSS
+- **Backend API:** Node.js + Express
+- **Database:** Supabase (self hosted docker)
 
 
 ## Connecting to Your Supabase Docker Container
 
-1. **Apply the SQL migration** to your Supabase Docker Postgres instance:
-   Run `supabase/migrations/001_website_leads.sql` in Supabase Studio SQL Editor or via `psql`:
-   ```bash
-   psql "<your-supabase-postgres-connection-string>" -f supabase/migrations/001_website_leads.sql
-   ```
+1. **Install the supabase in docker where the project installed**
 2. **Create `.env`** from `.env.example`:
    ```bash
    cp .env.example .env
