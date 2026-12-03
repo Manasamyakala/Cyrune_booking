@@ -6,7 +6,7 @@ Official website for **Cyrune** — a team of five AI assistants (Cookies: Nila,
 
 - **Frontend:** React 19 + Tailwind CSS
 - **Backend API:** Node.js + Express
-- **Database:** Supabase (self hosted docker)
+- **Database:** Supabase 
 
 
 ## Connecting to Your Supabase Docker Container
