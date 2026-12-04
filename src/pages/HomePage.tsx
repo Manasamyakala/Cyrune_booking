@@ -112,14 +112,11 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-5">
               <Reveal delay={0.12}>
                 <div className="light-card rounded-3xl p-8 space-y-4">
-                  <p className="text-5xl sm:text-6xl font-semibold tracking-tight text-[#101B36]">
-                    {BRAND.hbrStat.headline}
-                  </p>
-                  <p className="text-base text-[#4A556D] leading-relaxed">
+                  <p className="text-lg text-[#101B36] font-medium leading-relaxed">
                     {BRAND.hbrStat.text}
                   </p>
-                  <p className="text-xs font-medium text-[#4A556D]/80 pt-1">
-                    Source: Harvard Business Review (2011)
+                  <p className="text-xs font-medium text-[#4A556D]/85">
+                    Harvard Business Review (2011)
                   </p>
                 </div>
               </Reveal>
@@ -341,26 +338,26 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 7. FOUNDING CUSTOMERS (Dark Navy) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-20 sm:py-24">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      <section className="bg-[#0B1328] text-[#F7F4EE] py-24 sm:py-32">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
-            <div className="navy-card rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
-              <div className="space-y-4 max-w-xl">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#E9CF9F]/15 px-3.5 py-1 text-xs font-semibold text-[#E9CF9F]">
+            <div className="rounded-3xl border border-[#F7F4EE]/12 bg-[#101B36] p-8 sm:p-14 lg:p-16 flex flex-col md:flex-row md:items-center justify-between gap-10 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)]">
+              <div className="space-y-5 max-w-2xl">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#E9CF9F]/15 px-4 py-1.5 text-xs font-semibold text-[#E9CF9F]">
                   <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                   Founding customers
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.15]">
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1]">
                   Free setup for our <span className="font-serif-italic text-[#E9CF9F]">first businesses.</span>
                 </h2>
-                <p className="text-base text-[#F7F4EE]/75 leading-relaxed">
+                <p className="text-base sm:text-lg text-[#F7F4EE]/80 leading-relaxed">
                   Our team configures your Cookies, connects your calendar, and walks you through your first week—at zero setup cost for founding customers.
                 </p>
               </div>
               <div className="shrink-0">
                 <Link
                   to="/pricing"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#E9CF9F]/50 px-6 py-3 text-sm font-semibold text-[#E9CF9F] hover:bg-[#E9CF9F] hover:text-[#101B36] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#E9CF9F]/60 bg-[#0B1328]/60 px-7 py-4 text-base font-semibold text-[#E9CF9F] hover:bg-[#E9CF9F] hover:text-[#101B36] transition-colors"
                 >
                   See how plans work
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

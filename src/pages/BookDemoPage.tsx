@@ -36,6 +36,7 @@ interface BookingReceipt {
   slotIst: string | null;
   teamEmailSent: boolean;
   visitorEmailSent: boolean;
+  emailError?: string;
   message: string;
   name: string;
   businessName: string;
@@ -147,6 +148,7 @@ export const BookDemoPage: React.FC = () => {
         slotIst: data.slotIst || currentSlotString,
         teamEmailSent: Boolean(data.teamEmailSent),
         visitorEmailSent: Boolean(data.visitorEmailSent),
+        emailError: data.emailError,
         message: data.message || 'Your demo call is booked successfully!',
         name: demoForm.name,
         businessName: demoForm.businessName,
@@ -206,6 +208,7 @@ export const BookDemoPage: React.FC = () => {
         slotIst: null,
         teamEmailSent: Boolean(data.teamEmailSent),
         visitorEmailSent: Boolean(data.visitorEmailSent),
+        emailError: data.emailError,
         message: data.message || 'Thanks! Our team will contact you within one working day.',
         name: contactForm.name,
         businessName: contactForm.businessName,
@@ -341,6 +344,11 @@ export const BookDemoPage: React.FC = () => {
                         </strong>
                       </span>
                     </p>
+                    {demoReceipt.emailError && (
+                      <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-1">
+                        Mail server notice: {demoReceipt.emailError}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -522,6 +530,11 @@ export const BookDemoPage: React.FC = () => {
                       {contactReceipt.teamEmailSent ? 'Delivered' : 'Logged in team system'}
                     </strong>
                   </p>
+                  {contactReceipt.emailError && (
+                    <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-1">
+                      Mail server notice: {contactReceipt.emailError}
+                    </p>
+                  )}
                 </div>
                 <button
                   type="button"
