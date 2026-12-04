@@ -20,6 +20,8 @@ export interface Env {
   TURNSTILE_SECRET_KEY?: string;
   RESEND_API_KEY?: string;
   EMAIL_API_KEY?: string;
+  BREVO_API_KEY?: string;
+  GMAIL_WEBHOOK_URL?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
 }
@@ -110,13 +112,20 @@ function generateBookingRef(): string {
   return `CYR-${datePart}-${randPart}`;
 }
 
-async function verifyTurnstile(secret: string | undefined, token: string, remoteIp: string | null): Promise<boolean> {
+async function verifyTurnstile(
+  secret: string | undefined,
+  token: string,
+  remoteIp: string | null
+): Promise<{ ok: boolean; reason?: string }> {
   const trimmedSecret = secret?.trim();
   if (!trimmedSecret) {
-    return true;
+    return { ok: true };
   }
   if (!token) {
-    return false;
+    return {
+      ok: false,
+      reason: 'Security check did not complete. Complete the verification widget above and try again.',
+    };
   }
   const formData = new URLSearchParams();
   formData.append('secret', trimmedSecret);
@@ -127,9 +136,23 @@ async function verifyTurnstile(secret: string | undefined, token: string, remote
     method: 'POST',
     body: formData,
   });
-  if (!response.ok) return false;
-  const result = (await response.json()) as { success?: boolean };
-  return Boolean(result.success);
+  if (!response.ok) {
+    console.error('[Turnstile HTTP Error]', response.status);
+    return { ok: false, reason: 'Could not reach verification service. Please try again.' };
+  }
+  const result = (await response.json()) as { success?: boolean; 'error-codes'?: string[] };
+  if (!result.success) {
+    const codes = result['error-codes'] || [];
+    console.error('[Turnstile Verify Failed]', JSON.stringify(codes));
+    if (codes.includes('timeout-or-duplicate')) {
+      return { ok: false, reason: 'Verification expired or was already used. Please re-verify and try again.' };
+    }
+    if (codes.includes('invalid-input-secret')) {
+      return { ok: false, reason: 'Verification secret key configuration is invalid.' };
+    }
+    return { ok: false, reason: 'Verification failed. Please complete the check and try again.' };
+  }
+  return { ok: true };
 }
 
 async function supabaseRequest(
@@ -164,7 +187,7 @@ async function sendResendEmail(
     text: string;
     html: string;
   }
-): Promise<boolean> {
+): Promise<{ ok: boolean; error?: string }> {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -174,7 +197,64 @@ async function sendResendEmail(
     body: JSON.stringify(payload),
   });
   if (!res.ok) {
-    console.error('[Resend Error]', res.status, await res.text());
+    const errText = await res.text();
+    console.error('[Resend Error]', res.status, errText);
+    return { ok: false, error: errText };
+  }
+  return { ok: true };
+}
+
+async function sendBrevoEmail(
+  apiKey: string,
+  payload: {
+    senderEmail: string;
+    senderName: string;
+    toEmail: string;
+    replyTo: string;
+    subject: string;
+    text: string;
+    html: string;
+  }
+): Promise<boolean> {
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      'api-key': apiKey,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      sender: { name: payload.senderName, email: payload.senderEmail },
+      to: [{ email: payload.toEmail }],
+      replyTo: { email: payload.replyTo },
+      subject: payload.subject,
+      textContent: payload.text,
+      htmlContent: payload.html,
+    }),
+  });
+  if (!res.ok) {
+    console.error('[Brevo Error]', res.status, await res.text());
+    return false;
+  }
+  return true;
+}
+
+async function sendGmailWebhookEmail(
+  webhookUrl: string,
+  payload: {
+    to: string;
+    replyTo: string;
+    subject: string;
+    text: string;
+    html: string;
+  }
+): Promise<boolean> {
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    console.error('[Gmail Webhook Error]', res.status, await res.text());
     return false;
   }
   return true;
@@ -193,15 +273,22 @@ async function sendBookingEmails(
     message: string;
     preferredSlotIst?: string;
   }
-): Promise<{ teamEmailSent: boolean; visitorEmailSent: boolean }> {
-  const apiKey = (env.RESEND_API_KEY || env.EMAIL_API_KEY)?.trim();
-  if (!apiKey) {
-    console.info('[Worker Email] RESEND_API_KEY / EMAIL_API_KEY not set; skipping email dispatch.');
+): Promise<{ teamEmailSent: boolean; visitorEmailSent: boolean; emailError?: string }> {
+  const resendKey = (env.RESEND_API_KEY || env.EMAIL_API_KEY)?.trim();
+  const brevoKey = env.BREVO_API_KEY?.trim();
+  const gmailWebhook = env.GMAIL_WEBHOOK_URL?.trim();
+
+  if (!resendKey && !brevoKey && !gmailWebhook) {
+    console.info('[Worker Email] No email provider key (RESEND_API_KEY / BREVO_API_KEY / GMAIL_WEBHOOK_URL) set.');
     return { teamEmailSent: false, visitorEmailSent: false };
   }
 
-  const notifyEmail = env.CYRUNE_NOTIFY_EMAIL?.trim() || 'hello@cyrunecreative.com';
-  const fromEmail = env.EMAIL_FROM?.trim() || `Cyrune <${notifyEmail}>`;
+  const notifyEmail = env.CYRUNE_NOTIFY_EMAIL?.trim() || 'cyrunecreative.team1@gmail.com';
+  const rawFrom = env.EMAIL_FROM?.trim() || `Cyrune <${notifyEmail}>`;
+  // Resend rejects unverified @gmail.com sender domains; use onboarding@resend.dev fallback if needed
+  const resendFrom = /@gmail\.com>?$/i.test(rawFrom) ? 'Cyrune <onboarding@resend.dev>' : rawFrom;
+  const senderAddressMatch = rawFrom.match(/<([^>]+)>/);
+  const senderAddress = senderAddressMatch ? senderAddressMatch[1] : notifyEmail;
   const isDemo = lead.leadType === 'demo';
   const submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST';
 
@@ -292,17 +379,61 @@ async function sendBookingEmails(
     </div>
   `;
 
-  const [teamEmailSent, visitorEmailSent] = await Promise.all([
-    sendResendEmail(apiKey, {
-      from: fromEmail,
+  if (brevoKey) {
+    const [teamEmailSent, visitorEmailSent] = await Promise.all([
+      sendBrevoEmail(brevoKey, {
+        senderEmail: senderAddress,
+        senderName: 'Cyrune',
+        toEmail: notifyEmail,
+        replyTo: lead.email,
+        subject: teamSubject,
+        text: teamText,
+        html: teamHtml,
+      }),
+      sendBrevoEmail(brevoKey, {
+        senderEmail: senderAddress,
+        senderName: 'Cyrune',
+        toEmail: lead.email,
+        replyTo: notifyEmail,
+        subject: visitorSubject,
+        text: visitorText,
+        html: visitorHtml,
+      }),
+    ]);
+    return { teamEmailSent, visitorEmailSent };
+  }
+
+  if (gmailWebhook) {
+    const [teamEmailSent, visitorEmailSent] = await Promise.all([
+      sendGmailWebhookEmail(gmailWebhook, {
+        to: notifyEmail,
+        replyTo: lead.email,
+        subject: teamSubject,
+        text: teamText,
+        html: teamHtml,
+      }),
+      sendGmailWebhookEmail(gmailWebhook, {
+        to: lead.email,
+        replyTo: notifyEmail,
+        subject: visitorSubject,
+        text: visitorText,
+        html: visitorHtml,
+      }),
+    ]);
+    return { teamEmailSent, visitorEmailSent };
+  }
+
+  const [teamRes, visitorRes] = await Promise.all([
+    sendResendEmail(resendKey!, {
+      from: resendFrom,
       to: [notifyEmail],
       reply_to: lead.email,
       subject: teamSubject,
       text: teamText,
       html: teamHtml,
     }),
-    sendResendEmail(apiKey, {
-      from: fromEmail,
+    sendResendEmail(resendKey!, {
+      from: resendFrom,
       to: [lead.email],
       reply_to: notifyEmail,
       subject: visitorSubject,
@@ -311,7 +442,12 @@ async function sendBookingEmails(
     }),
   ]);
 
-  return { teamEmailSent, visitorEmailSent };
+  const errors = [teamRes.error, visitorRes.error].filter(Boolean);
+  return {
+    teamEmailSent: teamRes.ok,
+    visitorEmailSent: visitorRes.ok,
+    ...(errors.length > 0 ? { emailError: errors.join(' | ') } : {}),
+  };
 }
 
 async function sendTelegramAlert(
@@ -360,13 +496,15 @@ async function sendTelegramAlert(
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const notifyEmail = env.CYRUNE_NOTIFY_EMAIL?.trim() || 'hello@cyrunecreative.com';
+    const notifyEmail = env.CYRUNE_NOTIFY_EMAIL?.trim() || 'cyrunecreative.team1@gmail.com';
 
     if (url.pathname === '/api/health' && request.method === 'GET') {
       return jsonResponse({
         ok: true,
         supabaseConfigured: Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_KEY),
-        emailConfigured: Boolean(env.RESEND_API_KEY || env.EMAIL_API_KEY),
+        emailConfigured: Boolean(
+          env.RESEND_API_KEY || env.EMAIL_API_KEY || env.BREVO_API_KEY || env.GMAIL_WEBHOOK_URL
+        ),
         turnstileConfigured: Boolean(env.TURNSTILE_SECRET_KEY),
         turnstileSiteKey: env.TURNSTILE_SITE_KEY?.trim() || '',
         notifyEmail,
@@ -439,12 +577,12 @@ export default {
         }
 
         const remoteIp = request.headers.get('CF-Connecting-IP');
-        const turnstileOk = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, turnstileToken, remoteIp);
-        if (!turnstileOk) {
+        const turnstileCheck = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, turnstileToken, remoteIp);
+        if (!turnstileCheck.ok) {
           return jsonResponse(
             {
               status: 'rejected',
-              error: 'Booking rejected: verification failed. Please complete the check and try again.',
+              error: `Booking rejected: ${turnstileCheck.reason || 'verification failed. Please complete the check and try again.'}`,
             },
             400
           );
@@ -556,6 +694,7 @@ export default {
             slotIst: preferredSlotIst || null,
             teamEmailSent: mailResult.teamEmailSent,
             visitorEmailSent: mailResult.visitorEmailSent,
+            ...(mailResult.emailError ? { emailError: mailResult.emailError } : {}),
             message:
               leadType === 'demo'
                 ? `Your demo call (${preferredSlotIst}) is booked successfully!`

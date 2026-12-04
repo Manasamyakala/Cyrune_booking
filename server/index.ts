@@ -1,4 +1,5 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+dotenv.config({ override: true });
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -16,7 +17,7 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = Number(process.env.PORT || 8787);
 const IS_PROD = process.env.NODE_ENV === 'production';
-const CYRUNE_NOTIFY_EMAIL = process.env.CYRUNE_NOTIFY_EMAIL?.trim() || 'Cyrunecreative.team1@gmail.com';
+const CYRUNE_NOTIFY_EMAIL = process.env.CYRUNE_NOTIFY_EMAIL?.trim() || 'cyrunecreative.team1@gmail.com';
 const SMTP_FROM = process.env.SMTP_FROM?.trim() || `Cyrune <${CYRUNE_NOTIFY_EMAIL}>`;
 
 app.set('trust proxy', 1);
@@ -43,6 +44,8 @@ app.use(
           'https://cal.com',
           'https://calendar.google.com',
         ],
+        childSrc: ["'self'", 'https://challenges.cloudflare.com', 'blob:'],
+        workerSrc: ["'self'", 'blob:'],
         connectSrc: ["'self'", 'https://challenges.cloudflare.com'],
       },
     },
@@ -205,26 +208,53 @@ function generateBookingRef(): string {
   return `CYR-${datePart}-${randPart}`;
 }
 
-async function verifyTurnstile(token: string, remoteIp?: string): Promise<boolean> {
+async function verifyTurnstile(
+  token: string,
+  remoteIp?: string
+): Promise<{ ok: boolean; reason?: string }> {
   const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
   if (!secret) {
-    return true;
+    return { ok: true };
   }
   if (!token) {
-    return false;
+    return {
+      ok: false,
+      reason: 'Security check did not complete. Complete the verification widget above and try again.',
+    };
   }
   const formData = new URLSearchParams();
   formData.append('secret', secret);
   formData.append('response', token);
-  if (remoteIp) formData.append('remoteip', remoteIp);
+  const isLoopback =
+    !remoteIp ||
+    remoteIp === '::1' ||
+    remoteIp === '127.0.0.1' ||
+    remoteIp === '::ffff:127.0.0.1';
+  if (!isLoopback) {
+    formData.append('remoteip', remoteIp);
+  }
 
   const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
     body: formData,
   });
-  if (!response.ok) return false;
-  const result = (await response.json()) as { success?: boolean };
-  return Boolean(result.success);
+  if (!response.ok) {
+    console.error('[Turnstile HTTP Error]', response.status);
+    return { ok: false, reason: 'Could not reach verification service. Please try again.' };
+  }
+  const result = (await response.json()) as { success?: boolean; 'error-codes'?: string[] };
+  if (!result.success) {
+    const codes = result['error-codes'] || [];
+    console.error('[Turnstile Verify Failed]', JSON.stringify(codes));
+    if (codes.includes('timeout-or-duplicate')) {
+      return { ok: false, reason: 'Verification expired or was already used. Please re-verify and try again.' };
+    }
+    if (codes.includes('invalid-input-secret')) {
+      return { ok: false, reason: 'Verification secret key configuration is invalid.' };
+    }
+    return { ok: false, reason: 'Verification failed. Please complete the check and try again.' };
+  }
+  return { ok: true };
 }
 
 async function sendTelegramAlert(lead: {
@@ -293,7 +323,7 @@ async function sendBookingEmails(lead: {
   const isDemo = lead.leadType === 'demo';
   const submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST';
 
-  // 1. Send form details to Cyrune team inbox (Cyrunecreative.team1@gmail.com)
+  // 1. Send form details to Cyrune team inbox (cyrunecreative.team1@gmail.com)
   let teamEmailSent = false;
   let visitorEmailSent = false;
   const errors: string[] = [];
@@ -575,11 +605,11 @@ app.post('/api/contact', contactLimiter, async (req: Request, res: Response) => 
       return;
     }
 
-    const turnstileOk = await verifyTurnstile(turnstileToken, req.ip);
-    if (!turnstileOk) {
+    const turnstileCheck = await verifyTurnstile(turnstileToken, req.ip);
+    if (!turnstileCheck.ok) {
       res.status(400).json({
         status: 'rejected',
-        error: 'Booking rejected: verification failed. Please complete the check and try again.',
+        error: `Booking rejected: ${turnstileCheck.reason || 'verification failed. Please complete the check and try again.'}`,
       });
       return;
     }
@@ -684,7 +714,7 @@ app.post('/api/contact', contactLimiter, async (req: Request, res: Response) => 
       writeLocalLead(leadRecord);
     }
 
-    // Send confirmation email to visitor AND full form details to Cyrunecreative.team1@gmail.com
+    // Send confirmation email to visitor AND full form details to cyrunecreative.team1@gmail.com
     const mailResult = await sendBookingEmails({
       bookingRef,
       leadType,

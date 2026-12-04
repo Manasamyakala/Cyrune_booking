@@ -58,6 +58,7 @@ export const BookDemoPage: React.FC = () => {
     email: '',
   });
   const [demoTurnstile, setDemoTurnstile] = useState('');
+  const [demoResetSignal, setDemoResetSignal] = useState(0);
   const [demoStatus, setDemoStatus] = useState<'idle' | 'submitting' | 'success' | 'rejected'>('idle');
   const [demoError, setDemoError] = useState('');
   const [demoReceipt, setDemoReceipt] = useState<BookingReceipt | null>(null);
@@ -104,6 +105,11 @@ export const BookDemoPage: React.FC = () => {
 
   const submitDemo = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!demoTurnstile) {
+      setDemoStatus('rejected');
+      setDemoError('Security verification has not completed. Please finish the check above (or verify allowed hostnames in Cloudflare Turnstile).');
+      return;
+    }
     setDemoError('');
     setDemoStatus('submitting');
 
@@ -124,6 +130,7 @@ export const BookDemoPage: React.FC = () => {
         }),
       });
       const data = (await response.json()) as Partial<BookingReceipt> & { error?: string };
+      setDemoResetSignal((n) => n + 1);
       if (!response.ok) {
         setDemoStatus('rejected');
         setDemoError(data.error || 'Booking rejected. Please check your details and try again.');
@@ -150,6 +157,7 @@ export const BookDemoPage: React.FC = () => {
       setDemoForm({ name: '', businessName: '', industry: 'Clinics', phone: '', email: '' });
       loadBookedSlots();
     } catch {
+      setDemoResetSignal((n) => n + 1);
       setDemoStatus('rejected');
       setDemoError(`Booking rejected due to a connection error. Please try again or email ${BRAND.email}.`);
     }
@@ -157,6 +165,11 @@ export const BookDemoPage: React.FC = () => {
 
   const submitContact = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!contactTurnstile) {
+      setContactStatus('rejected');
+      setContactError('Security verification has not completed. Please finish the check above (or verify allowed hostnames in Cloudflare Turnstile).');
+      return;
+    }
     setContactError('');
     setContactStatus('submitting');
 
@@ -177,6 +190,7 @@ export const BookDemoPage: React.FC = () => {
         }),
       });
       const data = (await response.json()) as Partial<BookingReceipt> & { error?: string };
+      setContactResetSignal((n) => n + 1);
       if (!response.ok) {
         setContactStatus('rejected');
         setContactError(data.error || 'Enquiry rejected. Please check your details and try again.');
@@ -208,8 +222,8 @@ export const BookDemoPage: React.FC = () => {
         message: '',
         consent: false,
       });
-      setContactResetSignal((n) => n + 1);
     } catch {
+      setContactResetSignal((n) => n + 1);
       setContactStatus('rejected');
       setContactError(`Enquiry rejected due to a connection error. Please try again or email ${BRAND.email}.`);
     }
@@ -433,7 +447,7 @@ export const BookDemoPage: React.FC = () => {
                   </div>
                 </div>
 
-                <TurnstileWidget onToken={handleDemoToken} />
+                <TurnstileWidget onToken={handleDemoToken} resetSignal={demoResetSignal} />
 
                 {demoStatus === 'rejected' && (
                   <div
