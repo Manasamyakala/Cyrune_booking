@@ -22,6 +22,9 @@ export const NotFoundPage: React.FC = () => {
             <CookieOrb color="#E59BE6" size="xs" />
             <CookieOrb color="#9D90F2" size="xs" />
           </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9CF9F]">
+            404 — Page not found
+          </p>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight">
             We couldn&apos;t find that <span className="font-serif-italic text-[#E9CF9F]">page.</span>
           </h1>

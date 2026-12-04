@@ -450,12 +450,41 @@ async function sendRejectionEmail(toEmail: string, name: string, slotIst: string
   }
 }
 
+const VALID_DEMO_TIMES_12 = new Set([
+  '10:00 am',
+  '10:30 am',
+  '11:00 am',
+  '11:30 am',
+  '12:00 pm',
+  '12:30 pm',
+  '1:00 pm',
+  '1:30 pm',
+  '2:00 pm',
+  '2:30 pm',
+  '3:00 pm',
+  '3:30 pm',
+  '4:00 pm',
+  '4:30 pm',
+  '5:00 pm',
+  '5:30 pm',
+  '6:00 pm',
+  '6:30 pm',
+  '7:00 pm',
+]);
+
+function isAllowedDemoSlot(slotIst: string): boolean {
+  const match = slotIst.match(/(\d{1,2}:\d{2}\s+(?:am|pm))\s+IST/i);
+  if (!match) return false;
+  return VALID_DEMO_TIMES_12.has(match[1].toLowerCase().replace(/\s+/g, ' '));
+}
+
 app.get('/api/health', (_req: Request, res: Response) => {
   res.json({
     ok: true,
     supabaseConfigured: Boolean(getSupabaseClient()),
     smtpConfigured: Boolean(getMailTransporter()),
     turnstileConfigured: Boolean(process.env.TURNSTILE_SECRET_KEY?.trim()),
+    turnstileSiteKey: process.env.VITE_TURNSTILE_SITE_KEY?.trim() || process.env.TURNSTILE_SITE_KEY?.trim() || '',
     notifyEmail: CYRUNE_NOTIFY_EMAIL,
   });
 });
@@ -538,8 +567,11 @@ app.post('/api/contact', contactLimiter, async (req: Request, res: Response) => 
       res.status(400).json({ status: 'rejected', error: 'Enquiry rejected: please confirm your consent so our team can contact you.' });
       return;
     }
-    if (leadType === 'demo' && preferredSlotIst.length < 4) {
-      res.status(400).json({ status: 'rejected', error: 'Booking rejected: please pick a 30-minute demo slot.' });
+    if (leadType === 'demo' && (preferredSlotIst.length < 4 || !isAllowedDemoSlot(preferredSlotIst))) {
+      res.status(400).json({
+        status: 'rejected',
+        error: 'Demo calls are only available between 10:00 am and 7:00 pm IST in 30-minute slots.',
+      });
       return;
     }
 

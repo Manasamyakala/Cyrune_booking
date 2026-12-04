@@ -4,6 +4,7 @@ import { PageMeta } from '../components/PageMeta';
 import { Reveal } from '../components/MotionPrimitives';
 import { TurnstileWidget } from '../components/TurnstileWidget';
 import {
+  DEMO_HOURS_SLOTS_24,
   DateTimePicker,
   formatSlotLabel,
   formatTime12,
@@ -15,18 +16,15 @@ import { BRAND, INDUSTRY_DROPDOWN_OPTIONS } from '../data/cyruneData';
 
 function getInitialDateAndTime(): { dateYmd: string; time24: string } {
   const now = getNowInIst();
-  // If before 19:30 IST today, default to today at the next full hour + 1 (or 10:30 if morning)
-  if (now.hour24 < 10) {
-    return { dateYmd: now.ymd, time24: '10:30' };
+  for (const slot of DEMO_HOURS_SLOTS_24) {
+    if (!isTimeInPastForDate(now.ymd, slot)) {
+      return { dateYmd: now.ymd, time24: slot };
+    }
   }
-  if (now.hour24 < 19) {
-    return { dateYmd: now.ymd, time24: `${String(now.hour24 + 1).padStart(2, '0')}:00` };
-  }
-  // Otherwise default to tomorrow at 10:30 IST
   const [y, m, d] = now.ymd.split('-').map(Number);
   const next = new Date(Date.UTC(y, m - 1, d + 1, 12, 0, 0));
   const tomorrowYmd = next.toISOString().slice(0, 10);
-  return { dateYmd: tomorrowYmd, time24: '10:30' };
+  return { dateYmd: tomorrowYmd, time24: '10:00' };
 }
 
 interface BookingReceipt {

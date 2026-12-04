@@ -118,6 +118,9 @@ export const HomePage: React.FC = () => {
                   <p className="text-base text-[#4A556D] leading-relaxed">
                     {BRAND.hbrStat.text}
                   </p>
+                  <p className="text-xs font-medium text-[#4A556D]/80 pt-1">
+                    Source: Harvard Business Review (2011)
+                  </p>
                 </div>
               </Reveal>
             </div>

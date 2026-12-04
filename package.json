@@ -10,7 +10,8 @@
     "build": "vite build && tsc -p tsconfig.server.json",
     "preview": "vite preview",
     "start": "NODE_ENV=production node dist-server/index.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.worker.json --noEmit",
+    "deploy:cf": "vite build && npx wrangler deploy"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
