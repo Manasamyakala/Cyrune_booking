@@ -241,6 +241,7 @@ async function sendBrevoEmail(
 async function sendGmailWebhookEmail(
   webhookUrl: string,
   payload: {
+    name?: string;
     to: string;
     replyTo: string;
     subject: string;
@@ -251,7 +252,7 @@ async function sendGmailWebhookEmail(
   const res = await fetch(webhookUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ name: payload.name || 'Cyrune', ...payload }),
   });
   const bodyText = (await res.text()).trim();
   if (!res.ok || bodyText !== 'ok') {
