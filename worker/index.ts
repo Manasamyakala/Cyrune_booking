@@ -247,17 +247,19 @@ async function sendGmailWebhookEmail(
     text: string;
     html: string;
   }
-): Promise<boolean> {
+): Promise<{ ok: boolean; error?: string }> {
   const res = await fetch(webhookUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
-  if (!res.ok) {
-    console.error('[Gmail Webhook Error]', res.status, await res.text());
-    return false;
+  const bodyText = (await res.text()).trim();
+  if (!res.ok || bodyText !== 'ok') {
+    const snippet = bodyText.slice(0, 200);
+    console.error('[Gmail Webhook Error]', res.status, snippet);
+    return { ok: false, error: `Gmail webhook returned HTTP ${res.status}: ${snippet}` };
   }
-  return true;
+  return { ok: true };
 }
 
 async function sendBookingEmails(
@@ -404,7 +406,7 @@ async function sendBookingEmails(
   }
 
   if (gmailWebhook) {
-    const [teamEmailSent, visitorEmailSent] = await Promise.all([
+    const [teamRes, visitorRes] = await Promise.all([
       sendGmailWebhookEmail(gmailWebhook, {
         to: notifyEmail,
         replyTo: lead.email,
@@ -420,7 +422,12 @@ async function sendBookingEmails(
         html: visitorHtml,
       }),
     ]);
-    return { teamEmailSent, visitorEmailSent };
+    const errors = [teamRes.error, visitorRes.error].filter(Boolean);
+    return {
+      teamEmailSent: teamRes.ok,
+      visitorEmailSent: visitorRes.ok,
+      ...(errors.length > 0 ? { emailError: errors.join(' | ') } : {}),
+    };
   }
 
   const [teamRes, visitorRes] = await Promise.all([

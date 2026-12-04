@@ -97,6 +97,22 @@ export const BookDemoPage: React.FC = () => {
     loadBookedSlots();
   }, [loadBookedSlots]);
 
+  // If the currently selected slot is already booked or in the past, jump to the next free slot on that day
+  useEffect(() => {
+    const currentLabel = formatSlotLabel(selectedDateYmd, selectedTime24);
+    if (!bookedSlots.includes(currentLabel) && !isTimeInPastForDate(selectedDateYmd, selectedTime24)) {
+      return;
+    }
+    const nextAvailable = DEMO_HOURS_SLOTS_24.find(
+      (slot) =>
+        !bookedSlots.includes(formatSlotLabel(selectedDateYmd, slot)) &&
+        !isTimeInPastForDate(selectedDateYmd, slot)
+    );
+    if (nextAvailable) {
+      setSelectedTime24(nextAvailable);
+    }
+  }, [bookedSlots, selectedDateYmd, selectedTime24]);
+
   const handleDemoToken = useCallback((token: string) => setDemoTurnstile(token), []);
   const handleContactToken = useCallback((token: string) => setContactTurnstile(token), []);
 
