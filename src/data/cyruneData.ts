@@ -33,7 +33,7 @@ export interface FaqItem {
 export const BRAND = {
   name: 'Cyrune',
   legalName: 'Cyrune Creative',
-  email: 'cyrunecreative.team1@gmail.com',
+  email: 'cyrunesupportt@gmail.com',
   phone: '9908221370',
   phoneHref: 'tel:+919908221370',
   domain: 'https://cyrunecreative.com',
@@ -230,11 +230,6 @@ export const HOW_IT_WORKS_FAQ: FaqItem[] = [
     question: 'How fast do the Cookies reply to customers?',
     answer:
       'Nila and Ori acknowledge new enquiries within seconds, day or night. If a reply needs your confirmation first, your Telegram draft arrives immediately so customers never wait hours for an update.',
-  },
-  {
-    question: 'What happens if a Cookie is not sure how to reply?',
-    answer:
-      'It never guesses on pricing, medical advice, or special promises. Whenever a question is outside what you approved, it holds the reply and pings you on Telegram with a suggested draft for your tap.',
   },
   {
     question: 'Can I start with just one or two Cookies?',

@@ -49,17 +49,35 @@
   text-wrap: balance;
 }
 
-/* Subtle glass border on dark navy surfaces */
+/* Bioluminescent lifted surface on deep black velvet */
 .navy-card {
-  background: linear-gradient(180deg, rgba(23, 37, 72, 0.72) 0%, rgba(16, 27, 54, 0.92) 100%);
-  border: 1px solid rgba(247, 244, 238, 0.1);
+  background: linear-gradient(180deg, rgba(16, 23, 46, 0.86) 0%, rgba(7, 10, 22, 0.96) 100%);
+  border: 1px solid rgba(247, 244, 238, 0.12);
+  box-shadow: inset 0 1px 0 rgba(247, 244, 238, 0.08);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease, box-shadow 280ms ease;
 }
 
-/* Clean warm card on light sections */
+.abyss-section {
+  background: linear-gradient(160deg, #03050c 0%, #070d1d 55%, #040711 100%);
+}
+
+.warm-canvas-section {
+  background-color: #03050c;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Clean dark-velvet glass card matching Cookie constellation stage */
 .light-card {
-  background: #ffffff;
-  border: 1px solid rgba(16, 27, 54, 0.09);
-  box-shadow: 0 12px 34px -18px rgba(16, 27, 54, 0.16);
+  background: linear-gradient(180deg, rgba(13, 18, 36, 0.92) 0%, rgba(6, 9, 20, 0.97) 100%);
+  border: 1px solid rgba(247, 244, 238, 0.13);
+  box-shadow: 0 22px 52px -24px rgba(0, 0, 0, 0.85);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.light-card:hover {
+  border-color: rgba(233, 207, 159, 0.34);
+  box-shadow: 0 24px 60px -22px rgba(47, 212, 189, 0.18);
 }
 
 /* Gentle breathing glow on Cookie orbs */
@@ -77,6 +95,152 @@
 
 .orb-glow {
   animation: orbPulse 4.5s ease-in-out infinite;
+}
+
+/* Atmospheric drifting aurora blobs */
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 18px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(18px, -16px, 0) scale(0.96);
+  }
+}
+
+@keyframes auroraDriftReverse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -20px, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(-18px, 14px, 0) scale(0.97);
+  }
+}
+
+.animate-aurora {
+  animation: auroraDrift 18s ease-in-out infinite alternate;
+}
+
+.animate-aurora-reverse {
+  animation: auroraDriftReverse 22s ease-in-out infinite alternate;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  animation: shimmerSweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Vivid multi-tone animated background for booking section */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.booking-vivid-bg {
+  background: linear-gradient(130deg, #03050c 0%, #070d1f 35%, #091326 68%, #040711 100%);
+  background-size: 180% 180%;
+  animation: gradientShift 16s ease infinite;
+}
+
+.cookie-spectrum-bar {
+  background: linear-gradient(90deg, #2fd4bd, #62b6ea, #e9c88f, #e59be6, #9d90f2, #2fd4bd);
+  background-size: 220% 100%;
+  animation: gradientShift 8s linear infinite;
+}
+
+/* Custom Magic Wand cursor on fine-pointer desktop screens */
+.magic-wand-active,
+.magic-wand-active body,
+.magic-wand-active a,
+.magic-wand-active button {
+  cursor: none !important;
+}
+
+.magic-wand-active input,
+.magic-wand-active textarea,
+.magic-wand-active select {
+  cursor: text !important;
+}
+
+/* Infinite smooth horizontal marquee ribbon */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth circular rotation for Cookie orbit showcase */
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCounterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-spin {
+  animation: orbitSpin 28s linear infinite;
+}
+
+.orbit-counter-spin {
+  animation: orbitCounterSpin 28s linear infinite;
 }
 
 /* Focus visibility for keyboard accessibility */

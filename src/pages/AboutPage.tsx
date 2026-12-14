@@ -2,7 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
-import { Reveal } from '../components/MotionPrimitives';
+import { Reveal, TactileMotion } from '../components/MotionPrimitives';
+import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { BRAND, FOUNDERS } from '../data/cyruneData';
 
 export const AboutPage: React.FC = () => {
@@ -15,8 +16,9 @@ export const AboutPage: React.FC = () => {
       />
 
       {/* Mission Hero (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8 space-y-5">
+      <section className="relative overflow-hidden abyss-section text-[#F7F4EE] py-12 sm:py-16">
+        <AmbientBackdrop variant="dark" />
+        <div className="relative mx-auto max-w-5xl px-5 sm:px-8 space-y-5">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
               About Cyrune
@@ -35,31 +37,32 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Founders — No photos, names listed one after another (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8 space-y-8">
+      {/* Founders — No photos, names listed one after another (Black Velvet) */}
+      <section className="relative overflow-hidden warm-canvas-section text-[#F7F4EE] py-12 sm:py-16">
+        <AmbientBackdrop variant="light" />
+        <div className="relative mx-auto max-w-5xl px-5 sm:px-8 space-y-8">
           <div className="space-y-2.5">
             <Reveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
                 Leadership
               </p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
-                The founders behind <span className="font-serif-italic">Cyrune</span>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+                The founders behind <span className="font-serif-italic text-[#E9CF9F]">Cyrune</span>
               </h2>
             </Reveal>
           </div>
 
           {/* Names listed cleanly one after the other without photos */}
-          <div className="light-card rounded-3xl divide-y divide-[#101B36]/10 overflow-hidden">
+          <div className="light-card rounded-3xl divide-y divide-[#F7F4EE]/12 overflow-hidden">
             {FOUNDERS.map((founder, idx) => (
               <Reveal key={founder.name} delay={idx * 0.08}>
                 <div className="px-7 py-6 sm:px-10 sm:py-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                  <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#101B36]">
+                  <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                     {founder.name}
                   </h3>
-                  <span className="text-sm sm:text-base font-medium text-[#4A556D]">
+                  <span className="text-sm sm:text-base font-medium text-[#E9CF9F]">
                     {founder.role}
                   </span>
                 </div>
@@ -69,40 +72,47 @@ export const AboutPage: React.FC = () => {
 
           {/* What we stand for — eliminates sparse vertical feel while keeping About crisp */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="light-card rounded-2xl p-6 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0D7A6B]">
-                Control first
-              </p>
-              <h3 className="text-lg font-semibold text-[#101B36]">You hold the final tap</h3>
-              <p className="text-sm text-[#4A556D] leading-relaxed">
-                Your Cookies draft replies and handle routine slots, while sensitive promises wait for your Telegram tap.
-              </p>
-            </div>
-            <div className="light-card rounded-2xl p-6 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0D7A6B]">
-                Done for you
-              </p>
-              <h3 className="text-lg font-semibold text-[#101B36]">Zero software headaches</h3>
-              <p className="text-sm text-[#4A556D] leading-relaxed">
-                We set up your assistants, connect your calendar, and tune every reply to match how you talk to customers.
-              </p>
-            </div>
-            <div className="light-card rounded-2xl p-6 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0D7A6B]">
-                Calm reliability
-              </p>
-              <h3 className="text-lg font-semibold text-[#101B36]">Ready day and night</h3>
-              <p className="text-sm text-[#4A556D] leading-relaxed">
-                Late-night enquiries and busy afternoon rushes are answered promptly so leads stay warm until morning.
-              </p>
-            </div>
+            <TactileMotion>
+              <div className="light-card rounded-2xl p-6 space-y-2 h-full">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#2FD4BD]">
+                  Control first
+                </p>
+                <h3 className="text-lg font-semibold text-white">You hold the final tap</h3>
+                <p className="text-sm text-[#BDBDBD] leading-relaxed">
+                  Your Cookies draft replies and handle routine slots, while sensitive promises wait for your Telegram tap.
+                </p>
+              </div>
+            </TactileMotion>
+            <TactileMotion>
+              <div className="light-card rounded-2xl p-6 space-y-2 h-full">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#2FD4BD]">
+                  Done for you
+                </p>
+                <h3 className="text-lg font-semibold text-white">Zero software headaches</h3>
+                <p className="text-sm text-[#BDBDBD] leading-relaxed">
+                  We set up your assistants, connect your calendar, and tune every reply to match how you talk to customers.
+                </p>
+              </div>
+            </TactileMotion>
+            <TactileMotion>
+              <div className="light-card rounded-2xl p-6 space-y-2 h-full">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#2FD4BD]">
+                  Calm reliability
+                </p>
+                <h3 className="text-lg font-semibold text-white">Ready day and night</h3>
+                <p className="text-sm text-[#BDBDBD] leading-relaxed">
+                  Late-night enquiries and busy afternoon rushes are answered promptly so leads stay warm until morning.
+                </p>
+              </div>
+            </TactileMotion>
           </div>
         </div>
       </section>
 
       {/* CTA (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-14 sm:py-16">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-5">
+      <section className="relative overflow-hidden abyss-section text-[#F7F4EE] py-14 sm:py-16">
+        <AmbientBackdrop variant="dark" />
+        <div className="relative mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-5">
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             Want to see Cyrune working on your own enquiries?
           </h2>

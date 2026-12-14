@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Edit3, UserCheck } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { CookieOrb } from './CookieOrb';
 
 type ControlAction = 'approve' | 'edit' | 'takeover';
@@ -52,11 +53,20 @@ export const ControlMockup: React.FC = () => {
           &ldquo;Can I move my appointment tomorrow from 4:00 pm to 6:30 pm?&rdquo;
         </p>
         <p className="text-xs font-medium text-[#62B6EA] pt-2">Suggested reply:</p>
-        <p className="text-sm sm:text-base font-medium text-[#F7F4EE]">
-          {action === 'edit'
-            ? '"Of course! I have moved your visit to 6:30 pm tomorrow with Dr. Rao."'
-            : '"Of course! I have moved your visit to 6:30 pm tomorrow and updated your reminder."'}
-        </p>
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={action}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.22 }}
+            className="text-sm sm:text-base font-medium text-[#F7F4EE]"
+          >
+            {action === 'edit'
+              ? '"Of course! I have moved your visit to 6:30 pm tomorrow with Dr. Rao."'
+              : '"Of course! I have moved your visit to 6:30 pm tomorrow and updated your reminder."'}
+          </motion.p>
+        </AnimatePresence>
       </div>
 
       <div className="grid grid-cols-3 gap-3">

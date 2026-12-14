@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { MessageSquare, Sparkles, Smartphone, Send } from 'lucide-react';
-import { useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const STEPS = [
   {
@@ -49,7 +49,7 @@ export const AnimatedFlow: React.FC<AnimatedFlowProps> = ({ theme = 'dark' }) =>
     return () => window.clearInterval(timer);
   }, [prefersReducedMotion]);
 
-  const isDark = theme === 'dark';
+  const isDark = theme === 'dark' || theme === 'light';
 
   return (
     <div className="space-y-6">
@@ -58,22 +58,26 @@ export const AnimatedFlow: React.FC<AnimatedFlowProps> = ({ theme = 'dark' }) =>
           const Icon = item.icon;
           const isActive = idx === activeIndex;
           return (
-            <button
+            <motion.button
               key={item.step}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`text-left rounded-2xl p-6 transition-all duration-300 border ${
+              whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              className={`relative text-left rounded-2xl p-6 transition-colors duration-300 border ${
                 isDark
                   ? isActive
                     ? 'bg-[#172548] border-[#E9CF9F]/60 shadow-[0_14px_40px_-16px_rgba(233,207,159,0.28)]'
                     : 'bg-[#132040]/70 border-[#F7F4EE]/10 hover:border-[#F7F4EE]/25'
                   : isActive
                     ? 'bg-white border-[#101B36]/35 shadow-lg'
-                    : 'bg-white/80 border-[#101B36]/10 hover:border-[#101B36]/25'
+                    : 'bg-white/85 border-[#101B36]/10 hover:border-[#101B36]/25'
               }`}
             >
               <div className="flex items-center justify-between mb-4">
-                <span
+                <motion.span
+                  animate={isActive && !prefersReducedMotion ? { scale: [1, 1.08, 1] } : { scale: 1 }}
+                  transition={{ duration: 0.45 }}
                   className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${
                     isDark ? 'bg-[#101B36]' : 'bg-[#F7F4EE]'
                   }`}
@@ -83,7 +87,7 @@ export const AnimatedFlow: React.FC<AnimatedFlowProps> = ({ theme = 'dark' }) =>
                     style={{ color: isDark ? item.accent : '#101B36' }}
                     aria-hidden="true"
                   />
-                </span>
+                </motion.span>
                 <span
                   className={`text-xs font-semibold tracking-wider ${
                     isActive
@@ -129,7 +133,7 @@ export const AnimatedFlow: React.FC<AnimatedFlowProps> = ({ theme = 'dark' }) =>
                   }}
                 />
               </div>
-            </button>
+            </motion.button>
           );
         })}
       </div>

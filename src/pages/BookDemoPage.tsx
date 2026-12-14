@@ -15,8 +15,9 @@ import {
 } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { Reveal } from '../components/MotionPrimitives';
-import { TurnstileWidget } from '../components/TurnstileWidget';
+import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { CookieOrb } from '../components/CookieOrb';
+import { CookieOrbitCard } from '../components/CookieOrbitCard';
 import {
   DEMO_HOURS_SLOTS_24,
   DateTimePicker,
@@ -72,8 +73,6 @@ export const BookDemoPage: React.FC = () => {
     phone: '',
     email: '',
   });
-  const [demoTurnstile, setDemoTurnstile] = useState('');
-  const [demoResetSignal, setDemoResetSignal] = useState(0);
   const [demoStatus, setDemoStatus] = useState<'idle' | 'submitting' | 'success' | 'rejected'>('idle');
   const [demoError, setDemoError] = useState('');
   const [demoReceipt, setDemoReceipt] = useState<BookingReceipt | null>(null);
@@ -88,8 +87,6 @@ export const BookDemoPage: React.FC = () => {
     message: '',
     consent: false,
   });
-  const [contactTurnstile, setContactTurnstile] = useState('');
-  const [contactResetSignal, setContactResetSignal] = useState(0);
   const [contactStatus, setContactStatus] = useState<'idle' | 'submitting' | 'success' | 'rejected'>('idle');
   const [contactError, setContactError] = useState('');
   const [contactReceipt, setContactReceipt] = useState<BookingReceipt | null>(null);
@@ -127,20 +124,12 @@ export const BookDemoPage: React.FC = () => {
     }
   }, [bookedSlots, selectedDateYmd, selectedTime24]);
 
-  const handleDemoToken = useCallback((token: string) => setDemoTurnstile(token), []);
-  const handleContactToken = useCallback((token: string) => setContactTurnstile(token), []);
-
   const currentSlotString = formatSlotLabel(selectedDateYmd, selectedTime24);
   const isCurrentSlotBooked = bookedSlots.includes(currentSlotString);
   const isSelectedTimePast = isTimeInPastForDate(selectedDateYmd, selectedTime24);
 
   const submitDemo = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!demoTurnstile) {
-      setDemoStatus('rejected');
-      setDemoError('Security verification has not completed. Please finish the check above (or verify allowed hostnames in Cloudflare Turnstile).');
-      return;
-    }
     setDemoError('');
     setDemoStatus('submitting');
 
@@ -157,11 +146,9 @@ export const BookDemoPage: React.FC = () => {
           email: demoForm.email,
           preferredSlotIst: currentSlotString,
           consent: true,
-          turnstileToken: demoTurnstile,
         }),
       });
       const data = (await response.json()) as Partial<BookingReceipt> & { error?: string };
-      setDemoResetSignal((n) => n + 1);
       if (!response.ok) {
         setDemoStatus('rejected');
         setDemoError(data.error || 'Booking rejected. Please check your details and try again.');
@@ -189,7 +176,6 @@ export const BookDemoPage: React.FC = () => {
       setDemoForm({ name: '', businessName: '', industry: 'Clinics', phone: '', email: '' });
       loadBookedSlots();
     } catch {
-      setDemoResetSignal((n) => n + 1);
       setDemoStatus('rejected');
       setDemoError(`Booking rejected due to a connection error. Please try again or email ${BRAND.email}.`);
     }
@@ -197,11 +183,6 @@ export const BookDemoPage: React.FC = () => {
 
   const submitContact = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!contactTurnstile) {
-      setContactStatus('rejected');
-      setContactError('Security verification has not completed. Please finish the check above (or verify allowed hostnames in Cloudflare Turnstile).');
-      return;
-    }
     setContactError('');
     setContactStatus('submitting');
 
@@ -218,11 +199,9 @@ export const BookDemoPage: React.FC = () => {
           email: contactForm.email,
           message: contactForm.message,
           consent: contactForm.consent,
-          turnstileToken: contactTurnstile,
         }),
       });
       const data = (await response.json()) as Partial<BookingReceipt> & { error?: string };
-      setContactResetSignal((n) => n + 1);
       if (!response.ok) {
         setContactStatus('rejected');
         setContactError(data.error || 'Enquiry rejected. Please check your details and try again.');
@@ -256,7 +235,6 @@ export const BookDemoPage: React.FC = () => {
         consent: false,
       });
     } catch {
-      setContactResetSignal((n) => n + 1);
       setContactStatus('rejected');
       setContactError(`Enquiry rejected due to a connection error. Please try again or email ${BRAND.email}.`);
     }
@@ -271,15 +249,21 @@ export const BookDemoPage: React.FC = () => {
       />
 
       {/* Hero (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-10 sm:py-14">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-3">
+      <section className="relative overflow-hidden abyss-section text-[#F7F4EE] py-8 sm:py-11">
+        <AmbientBackdrop variant="dark" />
+        <div className="relative mx-auto max-w-5xl px-4 sm:px-8 text-center space-y-3">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#F7F4EE]/15 bg-[#172548]/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+              <span className="flex items-center gap-1" aria-hidden="true">
+                {COOKIES.map((c) => (
+                  <span key={c.id} className="h-2 w-2 rounded-full" style={{ backgroundColor: c.color }} />
+                ))}
+              </span>
               Book a demo
-            </p>
+            </div>
           </Reveal>
           <Reveal delay={0.05}>
-            <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.1] text-balance">
+            <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-balance">
               See your five Cookies <span className="font-serif-italic text-[#E9CF9F]">in 30 minutes.</span>
             </h1>
           </Reveal>
@@ -291,29 +275,57 @@ export const BookDemoPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Main Booking + Backup Contact Form (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
+      {/* Main Booking + Backup Contact Form (Black Velvet Animated Backdrop) */}
+      <section className="relative overflow-hidden booking-vivid-bg text-[#F7F4EE] py-8 sm:py-12">
+        {/* Animated colourful aurora blobs & subtle rings filling left/right edges */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div
+            className="animate-aurora absolute -top-20 -left-24 h-[380px] w-[380px] rounded-full opacity-25 blur-3xl"
+            style={{
+              background: 'radial-gradient(circle, rgba(128, 82, 255, 0.45) 0%, rgba(229, 155, 230, 0.22) 55%, transparent 75%)',
+            }}
+          />
+          <div
+            className="animate-aurora-reverse absolute top-1/3 -right-24 h-[420px] w-[420px] rounded-full opacity-25 blur-3xl"
+            style={{
+              background: 'radial-gradient(circle, rgba(47, 212, 189, 0.36) 0%, rgba(98, 182, 234, 0.28) 52%, transparent 75%)',
+            }}
+          />
+          <div
+            className="animate-aurora absolute -bottom-24 left-1/3 h-[340px] w-[340px] rounded-full opacity-22 blur-3xl"
+            style={{
+              background: 'radial-gradient(circle, rgba(255, 184, 41, 0.28) 0%, rgba(157, 144, 242, 0.22) 55%, transparent 75%)',
+            }}
+          />
+          {/* Subtle decorative rings near outer desktop edges */}
+          <div className="hidden xl:block orbit-spin absolute top-24 -left-28 h-72 w-72 rounded-full border border-dashed border-[#F7F4EE]/12" />
+          <div className="hidden xl:block orbit-counter-spin absolute bottom-20 -right-28 h-80 w-80 rounded-full border border-dashed border-[#2FD4BD]/20" />
+        </div>
+
+        <div className="relative mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
           {/* 1. BOOK A DEMO (MAIN ACTION) */}
-          <div className="lg:col-span-7 light-card rounded-3xl p-6 sm:p-8 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#101B36]/10">
+          <Reveal className="lg:col-span-7">
+            <div className="relative overflow-hidden light-card rounded-3xl p-6 sm:p-8 space-y-6">
+              <span aria-hidden="true" className="cookie-spectrum-bar absolute inset-x-0 top-0 h-1.5" />
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F7F4EE]/12">
               <div className="space-y-1">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0D7A6B]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2FD4BD]">
                   <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                   1. Pick a demo time
                 </span>
-                <h2 className="text-2xl font-semibold tracking-tight">
+                <h2 className="text-2xl font-semibold tracking-tight text-white">
                   30-minute live demo
                 </h2>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F4EE] border border-[#101B36]/12 px-3 py-1 text-xs font-medium text-[#4A556D]">
-                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#090E1E] border border-[#F7F4EE]/14 px-3.5 py-1.5 text-xs font-medium text-[#F7F4EE]">
+                <span className="h-2 w-2 rounded-full bg-[#2FD4BD] animate-pulse" aria-hidden="true" />
+                <Clock className="w-3.5 h-3.5 text-[#E9CF9F]" aria-hidden="true" />
                 India time (IST)
               </span>
             </div>
 
             {calEmbedUrl ? (
-              <div className="rounded-2xl overflow-hidden border border-[#101B36]/10 bg-white">
+              <div className="rounded-2xl overflow-hidden border border-[#F7F4EE]/12 bg-[#090E1E]">
                 <iframe
                   src={calEmbedUrl}
                   title="Book a 30-minute Cyrune demo call"
@@ -324,26 +336,26 @@ export const BookDemoPage: React.FC = () => {
             ) : demoStatus === 'success' && demoReceipt ? (
               <div
                 role="status"
-                className="rounded-2xl bg-[#2FD4BD]/10 border border-[#2FD4BD]/45 p-6 space-y-5"
+                className="rounded-2xl bg-[#071A1C] border border-[#2FD4BD]/45 p-6 space-y-5"
               >
                 <div className="flex items-center justify-between gap-3 flex-wrap">
-                  <div className="flex items-center gap-2.5 text-[#0D7A6B] font-semibold text-base">
+                  <div className="flex items-center gap-2.5 text-[#2FD4BD] font-semibold text-base">
                     <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                     <span>Booking Confirmed — Demo Call Scheduled</span>
                   </div>
-                  <span className="rounded-full bg-[#101B36] px-3 py-1 text-xs font-semibold text-[#E9CF9F]">
+                  <span className="rounded-full bg-[#03050C] border border-[#E9CF9F]/35 px-3 py-1 text-xs font-semibold text-[#E9CF9F]">
                     Ref: {demoReceipt.bookingRef}
                   </span>
                 </div>
 
-                <p className="text-sm text-[#101B36] leading-relaxed">
+                <p className="text-sm text-[#F7F4EE] leading-relaxed">
                   {demoReceipt.message}
                 </p>
 
                 {/* Proof Details Box */}
-                <div className="rounded-xl bg-white border border-[#101B36]/10 p-4 space-y-2.5 text-xs text-[#101B36]">
-                  <div className="flex items-center gap-2 font-semibold text-[#101B36] pb-1 border-b border-[#101B36]/8">
-                    <FileCheck2 className="w-4 h-4 text-[#0D7A6B]" aria-hidden="true" />
+                <div className="rounded-xl bg-[#0B1122] border border-[#F7F4EE]/12 p-4 space-y-2.5 text-xs text-[#F7F4EE]">
+                  <div className="flex items-center gap-2 font-semibold text-[#F7F4EE] pb-1 border-b border-[#F7F4EE]/10">
+                    <FileCheck2 className="w-4 h-4 text-[#2FD4BD]" aria-hidden="true" />
                     <span>Booking Proof &amp; Email Dispatch</span>
                   </div>
                   <p>
@@ -357,25 +369,25 @@ export const BookDemoPage: React.FC = () => {
                   </p>
                   <div className="pt-1 space-y-1">
                     <p className="flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-[#0D7A6B]" aria-hidden="true" />
+                      <Mail className="w-3.5 h-3.5 text-[#2FD4BD]" aria-hidden="true" />
                       <span>
                         Confirmation email to <strong>{demoReceipt.visitorEmail}</strong>:{' '}
-                        <strong className={demoReceipt.visitorEmailSent ? 'text-[#0D7A6B]' : 'text-amber-700'}>
+                        <strong className={demoReceipt.visitorEmailSent ? 'text-[#2FD4BD]' : 'text-amber-300'}>
                           {demoReceipt.visitorEmailSent ? 'Sent successfully' : 'Pending mail server'}
                         </strong>
                       </span>
                     </p>
                     <p className="flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-[#0D7A6B]" aria-hidden="true" />
+                      <Mail className="w-3.5 h-3.5 text-[#2FD4BD]" aria-hidden="true" />
                       <span>
                         Form details sent to <strong>{demoReceipt.notifiedInbox}</strong>:{' '}
-                        <strong className={demoReceipt.teamEmailSent ? 'text-[#0D7A6B]' : 'text-amber-700'}>
+                        <strong className={demoReceipt.teamEmailSent ? 'text-[#2FD4BD]' : 'text-amber-300'}>
                           {demoReceipt.teamEmailSent ? 'Delivered' : 'Logged in team system'}
                         </strong>
                       </span>
                     </p>
                     {demoReceipt.emailError && (
-                      <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-1">
+                      <p className="text-[11px] text-amber-200 bg-amber-950/60 border border-amber-400/35 rounded-lg p-2 mt-1">
                         Mail server notice: {demoReceipt.emailError}
                       </p>
                     )}
@@ -388,44 +400,44 @@ export const BookDemoPage: React.FC = () => {
                     setDemoStatus('idle');
                     setDemoReceipt(null);
                   }}
-                  className="text-xs font-semibold text-[#101B36] underline underline-offset-4"
+                  className="text-xs font-semibold text-[#E9CF9F] underline underline-offset-4"
                 >
                   Book another time
                 </button>
 
                 {/* Post-booking engaging guide so no dead space remains */}
-                <div className="pt-4 border-t border-[#101B36]/12 space-y-5">
+                <div className="pt-4 border-t border-[#F7F4EE]/12 space-y-5">
                   <div className="space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#101B36]">
-                      <Sparkles className="w-3.5 h-3.5 text-[#0D7A6B]" aria-hidden="true" />
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#F7F4EE]">
+                      <Sparkles className="w-3.5 h-3.5 text-[#2FD4BD]" aria-hidden="true" />
                       <span>What happens on your 30-minute demo</span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <div className="rounded-xl bg-white border border-[#101B36]/10 p-3.5 space-y-1">
-                        <span className="text-[11px] font-semibold text-[#0D7A6B]">1. Live fit check</span>
-                        <p className="text-xs text-[#101B36] font-medium">Tailored to {demoReceipt.industry}</p>
-                        <p className="text-[11px] text-[#4A556D] leading-relaxed">
+                      <div className="rounded-xl bg-[#0B1122] border border-[#F7F4EE]/12 p-3.5 space-y-1">
+                        <span className="text-[11px] font-semibold text-[#2FD4BD]">1. Live fit check</span>
+                        <p className="text-xs text-[#F7F4EE] font-medium">Tailored to {demoReceipt.industry}</p>
+                        <p className="text-[11px] text-[#BDBDBD] leading-relaxed">
                           See how your enquiries and bookings look inside {demoReceipt.businessName}.
                         </p>
                       </div>
-                      <div className="rounded-xl bg-white border border-[#101B36]/10 p-3.5 space-y-1">
-                        <span className="text-[11px] font-semibold text-[#0D7A6B]">2. Telegram control</span>
-                        <p className="text-xs text-[#101B36] font-medium">Approve, Edit, Take over</p>
-                        <p className="text-[11px] text-[#4A556D] leading-relaxed">
+                      <div className="rounded-xl bg-[#0B1122] border border-[#F7F4EE]/12 p-3.5 space-y-1">
+                        <span className="text-[11px] font-semibold text-[#2FD4BD]">2. Telegram control</span>
+                        <p className="text-xs text-[#F7F4EE] font-medium">Approve, Edit, Take over</p>
+                        <p className="text-[11px] text-[#BDBDBD] leading-relaxed">
                           Test tapping through real customer message drafts straight from your phone.
                         </p>
                       </div>
-                      <div className="rounded-xl bg-white border border-[#101B36]/10 p-3.5 space-y-1">
-                        <span className="text-[11px] font-semibold text-[#0D7A6B]">3. Founding setup</span>
-                        <p className="text-xs text-[#101B36] font-medium">Zero setup cost</p>
-                        <p className="text-[11px] text-[#4A556D] leading-relaxed">
+                      <div className="rounded-xl bg-[#0B1122] border border-[#F7F4EE]/12 p-3.5 space-y-1">
+                        <span className="text-[11px] font-semibold text-[#2FD4BD]">3. Founding setup</span>
+                        <p className="text-xs text-[#F7F4EE] font-medium">Zero setup cost</p>
+                        <p className="text-[11px] text-[#BDBDBD] leading-relaxed">
                           Our team connects your channels and calendar so you launch smoothly.
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="rounded-xl bg-[#101B36] text-[#F7F4EE] p-4 space-y-3">
+                  <div className="rounded-xl bg-[#03050C] border border-[#F7F4EE]/12 text-[#F7F4EE] p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="text-xs font-semibold text-[#E9CF9F]">
                         Meet your five Cookies before the call
@@ -442,30 +454,36 @@ export const BookDemoPage: React.FC = () => {
                       {COOKIES.map((cookie) => (
                         <Link
                           key={cookie.name}
-                          to="/cookies"
-                          className="rounded-lg bg-[#1A2A52]/80 border border-[#F7F4EE]/10 px-2.5 py-2 flex items-center gap-2 hover:border-[#E9CF9F]/40 transition-colors"
+                          to={`/cookies#${cookie.id}`}
+                          className="rounded-xl px-2.5 py-2 flex items-center gap-2 border transition-transform hover:-translate-y-0.5"
+                          style={{
+                            backgroundColor: cookie.onDarkTint,
+                            borderColor: `${cookie.color}4A`,
+                          }}
                         >
                           <CookieOrb color={cookie.color} size="xs" pulse={false} />
                           <div className="min-w-0">
                             <p className="text-xs font-semibold text-[#F7F4EE] truncate">{cookie.name}</p>
-                            <p className="text-[10px] text-[#F7F4EE]/65 truncate">{cookie.job}</p>
+                            <p className="text-[10px] truncate font-medium" style={{ color: cookie.color }}>
+                              {cookie.job}
+                            </p>
                           </div>
                         </Link>
                       ))}
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4A556D] pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#BDBDBD] pt-1">
                     <span className="inline-flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-[#101B36]" aria-hidden="true" />
+                      <Phone className="w-3.5 h-3.5 text-[#E9CF9F]" aria-hidden="true" />
                       Need to reschedule? Call{' '}
-                      <a href={BRAND.phoneHref} className="font-semibold text-[#101B36] hover:underline">
+                      <a href={BRAND.phoneHref} className="font-semibold text-[#E9CF9F] hover:underline">
                         {BRAND.phone}
                       </a>
                     </span>
                     <Link
                       to="/how-it-works"
-                      className="inline-flex items-center gap-1 font-semibold text-[#101B36] hover:underline"
+                      className="inline-flex items-center gap-1 font-semibold text-[#E9CF9F] hover:underline"
                     >
                       See how replies are approved
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -487,7 +505,7 @@ export const BookDemoPage: React.FC = () => {
                 {/* Booking fields */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                   <div>
-                    <label htmlFor="demo-name" className="block text-xs font-semibold text-[#101B36] mb-1.5">
+                    <label htmlFor="demo-name" className="block text-xs font-semibold text-[#F7F4EE] mb-1.5">
                       Your name *
                     </label>
                     <input
@@ -498,11 +516,11 @@ export const BookDemoPage: React.FC = () => {
                       value={demoForm.name}
                       onChange={(e) => setDemoForm({ ...demoForm, name: e.target.value })}
                       placeholder="e.g. Dr. Kavita Sharma"
-                      className="w-full rounded-xl border border-[#101B36]/18 bg-[#F7F4EE]/60 px-3.5 py-2.5 text-sm text-[#101B36] focus:border-[#101B36] focus:outline-none"
+                      className="w-full rounded-xl border border-[#F7F4EE]/18 bg-[#090E1E] px-3.5 py-2.5 text-sm text-[#F7F4EE] placeholder:text-[#9A9A9A] focus:border-[#E9CF9F] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="demo-business" className="block text-xs font-semibold text-[#101B36] mb-1.5">
+                    <label htmlFor="demo-business" className="block text-xs font-semibold text-[#F7F4EE] mb-1.5">
                       Business name *
                     </label>
                     <input
@@ -513,18 +531,18 @@ export const BookDemoPage: React.FC = () => {
                       value={demoForm.businessName}
                       onChange={(e) => setDemoForm({ ...demoForm, businessName: e.target.value })}
                       placeholder="e.g. SmileCare Dental Clinic"
-                      className="w-full rounded-xl border border-[#101B36]/18 bg-[#F7F4EE]/60 px-3.5 py-2.5 text-sm text-[#101B36] focus:border-[#101B36] focus:outline-none"
+                      className="w-full rounded-xl border border-[#F7F4EE]/18 bg-[#090E1E] px-3.5 py-2.5 text-sm text-[#F7F4EE] placeholder:text-[#9A9A9A] focus:border-[#E9CF9F] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="demo-industry" className="block text-xs font-semibold text-[#101B36] mb-1.5">
+                    <label htmlFor="demo-industry" className="block text-xs font-semibold text-[#F7F4EE] mb-1.5">
                       Industry *
                     </label>
                     <select
                       id="demo-industry"
                       value={demoForm.industry}
                       onChange={(e) => setDemoForm({ ...demoForm, industry: e.target.value })}
-                      className="w-full rounded-xl border border-[#101B36]/18 bg-[#F7F4EE]/60 px-3.5 py-2.5 text-sm text-[#101B36] focus:border-[#101B36] focus:outline-none"
+                      className="w-full rounded-xl border border-[#F7F4EE]/18 bg-[#090E1E] px-3.5 py-2.5 text-sm text-[#F7F4EE] [color-scheme:dark] focus:border-[#E9CF9F] focus:outline-none"
                     >
                       {INDUSTRY_DROPDOWN_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -534,7 +552,7 @@ export const BookDemoPage: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="demo-phone" className="block text-xs font-semibold text-[#101B36] mb-1.5">
+                    <label htmlFor="demo-phone" className="block text-xs font-semibold text-[#F7F4EE] mb-1.5">
                       Phone / WhatsApp *
                     </label>
                     <input
@@ -545,12 +563,12 @@ export const BookDemoPage: React.FC = () => {
                       value={demoForm.phone}
                       onChange={(e) => setDemoForm({ ...demoForm, phone: e.target.value })}
                       placeholder="+91 98..."
-                      className="w-full rounded-xl border border-[#101B36]/18 bg-[#F7F4EE]/60 px-3.5 py-2.5 text-sm text-[#101B36] focus:border-[#101B36] focus:outline-none"
+                      className="w-full rounded-xl border border-[#F7F4EE]/18 bg-[#090E1E] px-3.5 py-2.5 text-sm text-[#F7F4EE] placeholder:text-[#9A9A9A] focus:border-[#E9CF9F] focus:outline-none"
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label htmlFor="demo-email" className="block text-xs font-semibold text-[#101B36] mb-1.5">
-                      Email (for booking confirmation proof) *
+                    <label htmlFor="demo-email" className="block text-xs font-semibold text-[#F7F4EE] mb-1.5">
+                      Email *
                     </label>
                     <input
                       id="demo-email"
@@ -560,19 +578,17 @@ export const BookDemoPage: React.FC = () => {
                       value={demoForm.email}
                       onChange={(e) => setDemoForm({ ...demoForm, email: e.target.value })}
                       placeholder="you@yourbusiness.com"
-                      className="w-full rounded-xl border border-[#101B36]/18 bg-[#F7F4EE]/60 px-3.5 py-2.5 text-sm text-[#101B36] focus:border-[#101B36] focus:outline-none"
+                      className="w-full rounded-xl border border-[#F7F4EE]/18 bg-[#090E1E] px-3.5 py-2.5 text-sm text-[#F7F4EE] placeholder:text-[#9A9A9A] focus:border-[#E9CF9F] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                <TurnstileWidget onToken={handleDemoToken} resetSignal={demoResetSignal} />
-
                 {demoStatus === 'rejected' && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs text-red-900"
+                    className="flex items-start gap-2.5 rounded-xl bg-red-950/60 border border-red-400/40 p-3.5 text-xs text-red-200"
                   >
-                    <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" aria-hidden="true" />
+                    <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" aria-hidden="true" />
                     <div>
                       <p className="font-semibold">Booking Rejected</p>
                       <p>{demoError}</p>
@@ -583,7 +599,7 @@ export const BookDemoPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={demoStatus === 'submitting' || isCurrentSlotBooked || isSelectedTimePast}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#101B36] px-6 py-3.5 text-sm font-semibold text-[#F7F4EE] hover:bg-[#1A2A52] disabled:opacity-60 transition-colors"
+                  className="cta-shimmer w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#E9CF9F] px-6 py-3.5 text-sm font-semibold text-[#101B36] hover:bg-[#F2DFB9] disabled:opacity-60 transition-colors"
                 >
                   {demoStatus === 'submitting'
                     ? 'Confirming booking & sending email...'
@@ -593,21 +609,40 @@ export const BookDemoPage: React.FC = () => {
                         ? 'Slot already booked — pick another time'
                         : `Confirm ${formatYmdDisplay(selectedDateYmd)}, ${formatTime12(selectedTime24)} IST`}
                 </button>
-                <p className="text-xs text-[#4A556D] text-center">
-                  Your details go to <strong>{BRAND.email}</strong> and a confirmation email is sent straight to your inbox.
+                <p className="text-xs text-[#BDBDBD] text-center">
+                  Your details go to <strong className="text-[#F7F4EE]">{BRAND.email}</strong> and a confirmation email is sent straight to your inbox.
                 </p>
+
+                {/* Compact walkthrough highlights at bottom of demo card to balance right column */}
+                <div className="pt-4 border-t border-[#F7F4EE]/12 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                  <div className="rounded-xl bg-[#090E1E] border border-[#F7F4EE]/10 px-3 py-2.5">
+                    <p className="font-semibold text-[#F7F4EE]">Live walkthrough</p>
+                    <p className="text-[11px] text-[#BDBDBD]">Tailored to your business messages</p>
+                  </div>
+                  <div className="rounded-xl bg-[#090E1E] border border-[#F7F4EE]/10 px-3 py-2.5">
+                    <p className="font-semibold text-[#F7F4EE]">Telegram preview</p>
+                    <p className="text-[11px] text-[#BDBDBD]">Try Approve, Edit &amp; Take over</p>
+                  </div>
+                  <div className="rounded-xl bg-[#090E1E] border border-[#F7F4EE]/10 px-3 py-2.5">
+                    <p className="font-semibold text-[#F7F4EE]">Free founding setup</p>
+                    <p className="text-[11px] text-[#BDBDBD]">Calendar &amp; channels connected for you</p>
+                  </div>
+                </div>
               </form>
             )}
-          </div>
+            </div>
+          </Reveal>
 
-          {/* 2. CONTACT FORM (BACKUP) */}
-          <div className="lg:col-span-5 light-card rounded-3xl p-6 sm:p-8 space-y-6">
-            <div className="space-y-1 pb-4 border-b border-[#101B36]/10">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#4A556D]">
+          {/* 2. RIGHT COLUMN: CONTACT FORM + ROTATING COOKIE ORBIT */}
+          <Reveal delay={0.08} className="lg:col-span-5 space-y-6">
+            <div className="relative overflow-hidden light-card rounded-3xl p-6 sm:p-7 space-y-5">
+              <span aria-hidden="true" className="cookie-spectrum-bar absolute inset-x-0 top-0 h-1.5" />
+            <div className="space-y-1 pb-4 border-b border-[#F7F4EE]/12">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#E9CF9F]">
                 2. Prefer a call back?
               </span>
-              <h2 className="text-2xl font-semibold tracking-tight">Leave your details</h2>
-              <p className="text-sm text-[#4A556D]">
+              <h2 className="text-2xl font-semibold tracking-tight text-white">Leave your details</h2>
+              <p className="text-sm text-[#BDBDBD]">
                 Not ready to pick a time? Send an enquiry and we will email confirmation and call you back.
               </p>
             </div>
@@ -615,33 +650,33 @@ export const BookDemoPage: React.FC = () => {
             {contactStatus === 'success' && contactReceipt ? (
               <div
                 role="status"
-                className="rounded-2xl bg-[#2FD4BD]/10 border border-[#2FD4BD]/45 p-6 space-y-4"
+                className="rounded-2xl bg-[#071A1C] border border-[#2FD4BD]/45 p-6 space-y-4"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="flex items-center gap-2 text-[#0D7A6B] font-semibold">
+                  <div className="flex items-center gap-2 text-[#2FD4BD] font-semibold">
                     <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                     <span>Enquiry Confirmed</span>
                   </div>
-                  <span className="rounded-full bg-[#101B36] px-2.5 py-0.5 text-[11px] font-semibold text-[#E9CF9F]">
+                  <span className="rounded-full bg-[#03050C] border border-[#E9CF9F]/35 px-2.5 py-0.5 text-[11px] font-semibold text-[#E9CF9F]">
                     Ref: {contactReceipt.bookingRef}
                   </span>
                 </div>
-                <p className="text-sm text-[#101B36] leading-relaxed">{contactReceipt.message}</p>
-                <div className="rounded-xl bg-white border border-[#101B36]/10 p-3.5 space-y-1.5 text-xs text-[#101B36]">
+                <p className="text-sm text-[#F7F4EE] leading-relaxed">{contactReceipt.message}</p>
+                <div className="rounded-xl bg-[#0B1122] border border-[#F7F4EE]/12 p-3.5 space-y-1.5 text-xs text-[#F7F4EE]">
                   <p>
                     Confirmation email to <strong>{contactReceipt.visitorEmail}</strong>:{' '}
-                    <strong className={contactReceipt.visitorEmailSent ? 'text-[#0D7A6B]' : 'text-amber-700'}>
+                    <strong className={contactReceipt.visitorEmailSent ? 'text-[#2FD4BD]' : 'text-amber-300'}>
                       {contactReceipt.visitorEmailSent ? 'Sent successfully' : 'Pending mail server'}
                     </strong>
                   </p>
                   <p>
                     Details forwarded to <strong>{contactReceipt.notifiedInbox}</strong>:{' '}
-                    <strong className={contactReceipt.teamEmailSent ? 'text-[#0D7A6B]' : 'text-amber-700'}>
+                    <strong className={contactReceipt.teamEmailSent ? 'text-[#2FD4BD]' : 'text-amber-300'}>
                       {contactReceipt.teamEmailSent ? 'Delivered' : 'Logged in team system'}
                     </strong>
                   </p>
                   {contactReceipt.emailError && (
-                    <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-1">
+                    <p className="text-[11px] text-amber-200 bg-amber-950/60 border border-amber-400/35 rounded-lg p-2 mt-1">
                       Mail server notice: {contactReceipt.emailError}
                     </p>
                   )}
@@ -652,43 +687,43 @@ export const BookDemoPage: React.FC = () => {
                     setContactStatus('idle');
                     setContactReceipt(null);
                   }}
-                  className="text-xs font-semibold text-[#101B36] underline underline-offset-4"
+                  className="text-xs font-semibold text-[#E9CF9F] underline underline-offset-4"
                 >
                   Send another message
                 </button>
 
                 {/* Post-enquiry next steps so no dead space remains */}
-                <div className="pt-4 border-t border-[#101B36]/12 space-y-4">
+                <div className="pt-4 border-t border-[#F7F4EE]/12 space-y-4">
                   <div className="space-y-2.5">
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#101B36]">
-                      <MessageSquare className="w-3.5 h-3.5 text-[#0D7A6B]" aria-hidden="true" />
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#F7F4EE]">
+                      <MessageSquare className="w-3.5 h-3.5 text-[#2FD4BD]" aria-hidden="true" />
                       <span>Before we call you back</span>
                     </div>
-                    <ul className="space-y-2 text-xs text-[#101B36]">
-                      <li className="rounded-xl bg-white border border-[#101B36]/10 px-3.5 py-2.5 flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0D7A6B] shrink-0 mt-0.5" aria-hidden="true" />
+                    <ul className="space-y-2 text-xs text-[#F7F4EE]">
+                      <li className="rounded-xl bg-[#0B1122] border border-[#F7F4EE]/12 px-3.5 py-2.5 flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2FD4BD] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>Our team reviews what enquiries {contactReceipt.businessName} handles daily.</span>
                       </li>
-                      <li className="rounded-xl bg-white border border-[#101B36]/10 px-3.5 py-2.5 flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0D7A6B] shrink-0 mt-0.5" aria-hidden="true" />
+                      <li className="rounded-xl bg-[#0B1122] border border-[#F7F4EE]/12 px-3.5 py-2.5 flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2FD4BD] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>We reach out on <strong>{contactReceipt.phone}</strong> within one working day.</span>
                       </li>
                     </ul>
                   </div>
 
-                  <div className="rounded-xl bg-[#101B36] text-[#F7F4EE] p-4 space-y-2.5">
+                  <div className="rounded-xl bg-[#03050C] border border-[#F7F4EE]/12 text-[#F7F4EE] p-4 space-y-2.5">
                     <p className="text-xs font-semibold text-[#E9CF9F]">Helpful pages while you wait</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                       <Link
                         to="/cookies"
-                        className="inline-flex items-center justify-between rounded-lg bg-[#1A2A52]/80 border border-[#F7F4EE]/10 px-3 py-2 hover:border-[#E9CF9F]/40 transition-colors"
+                        className="inline-flex items-center justify-between rounded-lg bg-[#0D1326] border border-[#F7F4EE]/12 px-3 py-2 hover:border-[#E9CF9F]/40 transition-colors"
                       >
                         <span>Meet the 5 Cookies</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#E9CF9F]" aria-hidden="true" />
                       </Link>
                       <Link
                         to="/how-it-works"
-                        className="inline-flex items-center justify-between rounded-lg bg-[#1A2A52]/80 border border-[#F7F4EE]/10 px-3 py-2 hover:border-[#E9CF9F]/40 transition-colors"
+                        className="inline-flex items-center justify-between rounded-lg bg-[#0D1326] border border-[#F7F4EE]/12 px-3 py-2 hover:border-[#E9CF9F]/40 transition-colors"
                       >
                         <span>How approval works</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#E9CF9F]" aria-hidden="true" />
@@ -707,7 +742,7 @@ export const BookDemoPage: React.FC = () => {
             ) : (
               <form onSubmit={submitContact} className="space-y-4">
                 <div>
-                  <label htmlFor="contact-name" className="block text-xs font-semibold text-[#101B36] mb-1.5">
+                  <label htmlFor="contact-name" className="block text-xs font-semibold text-[#F7F4EE] mb-1.5">
                     Name *
                   </label>
                   <input
@@ -718,12 +753,12 @@ export const BookDemoPage: React.FC = () => {
                     value={contactForm.name}
                     onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
                     placeholder="Your name"
-                    className="w-full rounded-xl border border-[#101B36]/18 bg-[#F7F4EE]/60 px-3.5 py-2.5 text-sm text-[#101B36] focus:border-[#101B36] focus:outline-none"
+                    className="w-full rounded-xl border border-[#F7F4EE]/18 bg-[#090E1E] px-3.5 py-2.5 text-sm text-[#F7F4EE] placeholder:text-[#9A9A9A] focus:border-[#E9CF9F] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-business" className="block text-xs font-semibold text-[#101B36] mb-1.5">
+                  <label htmlFor="contact-business" className="block text-xs font-semibold text-[#F7F4EE] mb-1.5">
                     Business name *
                   </label>
                   <input
@@ -734,19 +769,19 @@ export const BookDemoPage: React.FC = () => {
                     value={contactForm.businessName}
                     onChange={(e) => setContactForm({ ...contactForm, businessName: e.target.value })}
                     placeholder="Your business name"
-                    className="w-full rounded-xl border border-[#101B36]/18 bg-[#F7F4EE]/60 px-3.5 py-2.5 text-sm text-[#101B36] focus:border-[#101B36] focus:outline-none"
+                    className="w-full rounded-xl border border-[#F7F4EE]/18 bg-[#090E1E] px-3.5 py-2.5 text-sm text-[#F7F4EE] placeholder:text-[#9A9A9A] focus:border-[#E9CF9F] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-industry" className="block text-xs font-semibold text-[#101B36] mb-1.5">
+                  <label htmlFor="contact-industry" className="block text-xs font-semibold text-[#F7F4EE] mb-1.5">
                     Industry *
                   </label>
                   <select
                     id="contact-industry"
                     value={contactForm.industry}
                     onChange={(e) => setContactForm({ ...contactForm, industry: e.target.value })}
-                    className="w-full rounded-xl border border-[#101B36]/18 bg-[#F7F4EE]/60 px-3.5 py-2.5 text-sm text-[#101B36] focus:border-[#101B36] focus:outline-none"
+                    className="w-full rounded-xl border border-[#F7F4EE]/18 bg-[#090E1E] px-3.5 py-2.5 text-sm text-[#F7F4EE] [color-scheme:dark] focus:border-[#E9CF9F] focus:outline-none"
                   >
                     {INDUSTRY_DROPDOWN_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -757,7 +792,7 @@ export const BookDemoPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#101B36] mb-1.5">
+                  <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#F7F4EE] mb-1.5">
                     Phone / WhatsApp *
                   </label>
                   <input
@@ -768,12 +803,12 @@ export const BookDemoPage: React.FC = () => {
                     value={contactForm.phone}
                     onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
                     placeholder="+91 98..."
-                    className="w-full rounded-xl border border-[#101B36]/18 bg-[#F7F4EE]/60 px-3.5 py-2.5 text-sm text-[#101B36] focus:border-[#101B36] focus:outline-none"
+                    className="w-full rounded-xl border border-[#F7F4EE]/18 bg-[#090E1E] px-3.5 py-2.5 text-sm text-[#F7F4EE] placeholder:text-[#9A9A9A] focus:border-[#E9CF9F] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-email" className="block text-xs font-semibold text-[#101B36] mb-1.5">
+                  <label htmlFor="contact-email" className="block text-xs font-semibold text-[#F7F4EE] mb-1.5">
                     Email *
                   </label>
                   <input
@@ -784,12 +819,12 @@ export const BookDemoPage: React.FC = () => {
                     value={contactForm.email}
                     onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
                     placeholder="you@yourbusiness.com"
-                    className="w-full rounded-xl border border-[#101B36]/18 bg-[#F7F4EE]/60 px-3.5 py-2.5 text-sm text-[#101B36] focus:border-[#101B36] focus:outline-none"
+                    className="w-full rounded-xl border border-[#F7F4EE]/18 bg-[#090E1E] px-3.5 py-2.5 text-sm text-[#F7F4EE] placeholder:text-[#9A9A9A] focus:border-[#E9CF9F] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="block text-xs font-semibold text-[#101B36] mb-1.5">
+                  <label htmlFor="contact-message" className="block text-xs font-semibold text-[#F7F4EE] mb-1.5">
                     Message
                   </label>
                   <textarea
@@ -799,29 +834,27 @@ export const BookDemoPage: React.FC = () => {
                     value={contactForm.message}
                     onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
                     placeholder="Tell us briefly what kind of enquiries you receive..."
-                    className="w-full rounded-xl border border-[#101B36]/18 bg-[#F7F4EE]/60 px-3.5 py-2.5 text-sm text-[#101B36] focus:border-[#101B36] focus:outline-none"
+                    className="w-full rounded-xl border border-[#F7F4EE]/18 bg-[#090E1E] px-3.5 py-2.5 text-sm text-[#F7F4EE] placeholder:text-[#9A9A9A] focus:border-[#E9CF9F] focus:outline-none"
                   />
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs text-[#4A556D] cursor-pointer">
+                <label className="flex items-start gap-2.5 text-xs text-[#BDBDBD] cursor-pointer">
                   <input
                     type="checkbox"
                     required
                     checked={contactForm.consent}
                     onChange={(e) => setContactForm({ ...contactForm, consent: e.target.checked })}
-                    className="mt-0.5 h-4 w-4 rounded border-[#101B36]/30 text-[#101B36]"
+                    className="mt-0.5 h-4 w-4 rounded border-[#F7F4EE]/30 bg-[#090E1E] text-[#E9CF9F]"
                   />
                   <span>I agree to be contacted by Cyrune about my enquiry.</span>
                 </label>
 
-                <TurnstileWidget onToken={handleContactToken} resetSignal={contactResetSignal} />
-
                 {contactStatus === 'rejected' && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs text-red-900"
+                    className="flex items-start gap-2.5 rounded-xl bg-red-950/60 border border-red-400/40 p-3.5 text-xs text-red-200"
                   >
-                    <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" aria-hidden="true" />
+                    <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" aria-hidden="true" />
                     <div>
                       <p className="font-semibold">Enquiry Rejected</p>
                       <p>{contactError}</p>
@@ -832,14 +865,17 @@ export const BookDemoPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={contactStatus === 'submitting'}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#E9CF9F] px-6 py-3.5 text-sm font-semibold text-[#101B36] hover:bg-[#F2DFB9] disabled:opacity-60 transition-colors"
+                  className="cta-shimmer w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#E9CF9F] px-6 py-3.5 text-sm font-semibold text-[#101B36] hover:bg-[#F2DFB9] disabled:opacity-60 transition-colors"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                   {contactStatus === 'submitting' ? 'Sending...' : 'Request a call back'}
                 </button>
               </form>
             )}
-          </div>
+            </div>
+
+            <CookieOrbitCard />
+          </Reveal>
         </div>
       </section>
     </>

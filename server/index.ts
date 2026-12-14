@@ -17,7 +17,7 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = Number(process.env.PORT || 8787);
 const IS_PROD = process.env.NODE_ENV === 'production';
-const CYRUNE_NOTIFY_EMAIL = process.env.CYRUNE_NOTIFY_EMAIL?.trim() || 'cyrunecreative.team1@gmail.com';
+const CYRUNE_NOTIFY_EMAIL = process.env.CYRUNE_NOTIFY_EMAIL?.trim() || 'cyrunesupportt@gmail.com';
 const SMTP_FROM = process.env.SMTP_FROM?.trim() || `Cyrune <${CYRUNE_NOTIFY_EMAIL}>`;
 
 app.set('trust proxy', 1);
@@ -323,7 +323,7 @@ async function sendBookingEmails(lead: {
   const isDemo = lead.leadType === 'demo';
   const submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST';
 
-  // 1. Send form details to Cyrune team inbox (cyrunecreative.team1@gmail.com)
+  // 1. Send form details to Cyrune team inbox (cyrunesupportt@gmail.com)
   let teamEmailSent = false;
   let visitorEmailSent = false;
   const errors: string[] = [];
@@ -605,13 +605,15 @@ app.post('/api/contact', contactLimiter, async (req: Request, res: Response) => 
       return;
     }
 
-    const turnstileCheck = await verifyTurnstile(turnstileToken, req.ip);
-    if (!turnstileCheck.ok) {
-      res.status(400).json({
-        status: 'rejected',
-        error: `Booking rejected: ${turnstileCheck.reason || 'verification failed. Please complete the check and try again.'}`,
-      });
-      return;
+    if (turnstileToken) {
+      const turnstileCheck = await verifyTurnstile(turnstileToken, req.ip);
+      if (!turnstileCheck.ok) {
+        res.status(400).json({
+          status: 'rejected',
+          error: `Booking rejected: ${turnstileCheck.reason || 'verification failed. Please complete the check and try again.'}`,
+        });
+        return;
+      }
     }
 
     const supabase = getSupabaseClient();
@@ -714,7 +716,7 @@ app.post('/api/contact', contactLimiter, async (req: Request, res: Response) => 
       writeLocalLead(leadRecord);
     }
 
-    // Send confirmation email to visitor AND full form details to cyrunecreative.team1@gmail.com
+    // Send confirmation email to visitor AND full form details to cyrunesupportt@gmail.com
     const mailResult = await sendBookingEmails({
       bookingRef,
       leadType,

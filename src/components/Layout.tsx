@@ -1,16 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { Logo } from './Logo';
-import { BRAND, NAV_LINKS } from '../data/cyruneData';
+import { CookieOrb } from './CookieOrb';
+import { BRAND, COOKIES, NAV_LINKS } from '../data/cyruneData';
 
 interface LayoutProps {
   children: React.ReactNode;
+  onLogoClick?: () => void;
 }
 
-export const Layout: React.FC<LayoutProps> = ({ children }) => {
+export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -18,7 +24,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#101B36] text-[#F7F4EE]">
+    <div className="min-h-screen flex flex-col bg-[#03050C] text-[#F7F4EE]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#E9CF9F] focus:text-[#101B36] focus:font-semibold"
@@ -27,9 +33,21 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       </a>
 
       {/* Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-[#F7F4EE]/10 bg-[#101B36]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#F7F4EE]/10 bg-[#03050C]/90 backdrop-blur-md">
+        {!prefersReducedMotion && (
+          <motion.div
+            aria-hidden="true"
+            className="cookie-spectrum-bar absolute top-0 left-0 right-0 h-[2px] origin-left"
+            style={{ scaleX }}
+          />
+        )}
         <div className="mx-auto max-w-6xl px-5 sm:px-8 h-18 flex items-center justify-between gap-4">
-          <Link to="/" aria-label="Cyrune home" className="py-1.5">
+          <Link
+            to="/"
+            onClick={() => onLogoClick?.()}
+            aria-label="Cyrune home"
+            className="py-1.5 transition-transform hover:scale-[1.03]"
+          >
             <Logo variant="dark" size="md" />
           </Link>
 
@@ -115,13 +133,40 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         )}
       </header>
 
-      {/* Main Content */}
-      <main id="main-content" className="flex-1">
-        {children}
+      {/* Main Content with smooth page transition */}
+      <main id="main-content" className="flex-1 overflow-x-clip">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={pathname}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {children}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
+      {/* Sticky rolling Cookie bar: sticks to bottom while scrolling and docks right onto the footer */}
+      <div className="sticky bottom-0 z-30 overflow-hidden border-t border-b border-[#F7F4EE]/15 bg-[#03050C]/95 backdrop-blur-md py-2.5 select-none shadow-[0_-10px_30px_-15px_rgba(0,0,0,0.85)]">
+        <div className="animate-marquee items-center gap-8 text-xs font-medium text-[#F7F4EE]/85">
+          {[...COOKIES, ...COOKIES, ...COOKIES, ...COOKIES].map((c, idx) => (
+            <Link
+              key={`${c.id}-${idx}`}
+              to={`/cookies#${c.id}`}
+              className="inline-flex items-center gap-2 whitespace-nowrap px-3 hover:text-[#E9CF9F] transition-colors"
+            >
+              <CookieOrb color={c.color} size="xs" pulse={false} />
+              <strong className="text-[#F7F4EE]">{c.name}</strong>
+              <span className="text-[#F7F4EE]/60">· {c.job}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
       {/* Consistent Footer across all pages */}
-      <footer className="border-t border-[#F7F4EE]/10 bg-[#0B1328] text-[#F7F4EE]">
+      <footer className="bg-[#020409] text-[#F7F4EE]">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
             <div className="md:col-span-5 space-y-3">

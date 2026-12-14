@@ -13,7 +13,7 @@ export const NotFoundPage: React.FC = () => {
         path="/404"
       />
 
-      <section className="bg-[#101B36] text-[#F7F4EE] py-24 sm:py-32">
+      <section className="abyss-section text-[#F7F4EE] py-24 sm:py-32">
         <div className="mx-auto max-w-2xl px-5 sm:px-8 text-center space-y-6">
           <div className="flex items-center justify-center gap-3">
             <CookieOrb color="#2FD4BD" size="xs" />

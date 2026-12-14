@@ -2,7 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
-import { Reveal } from '../components/MotionPrimitives';
+import { Reveal, TactileMotion } from '../components/MotionPrimitives';
+import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { CookieOrb } from '../components/CookieOrb';
 import { COOKIES, INDUSTRIES } from '../data/cyruneData';
 
@@ -16,8 +17,9 @@ export const IndustriesPage: React.FC = () => {
       />
 
       {/* Hero (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-12 sm:py-16">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-4">
+      <section className="relative overflow-hidden abyss-section text-[#F7F4EE] py-12 sm:py-16">
+        <AmbientBackdrop variant="dark" />
+        <div className="relative mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-4">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
               Industries
@@ -36,56 +38,60 @@ export const IndustriesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Industry Cards (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-14 sm:py-16">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      {/* Industry Cards (Black Velvet) */}
+      <section className="relative overflow-hidden warm-canvas-section text-[#F7F4EE] py-14 sm:py-16">
+        <AmbientBackdrop variant="light" />
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {INDUSTRIES.map((industry, idx) => {
               const cookie = COOKIES.find((c) => c.id === industry.leadCookie) || COOKIES[0];
               return (
-                <Reveal key={industry.id} delay={idx * 0.04}>
-                  <article className="light-card rounded-3xl p-7 h-full flex flex-col justify-between space-y-6">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <h2 className="text-2xl font-semibold tracking-tight text-[#101B36]">
-                          {industry.name}
-                        </h2>
-                        <span
-                          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
-                          style={{
-                            backgroundColor: `${cookie.color}24`,
-                            color: cookie.onLightText,
-                          }}
-                        >
-                          <CookieOrb color={cookie.color} size="xs" pulse={false} />
-                          {cookie.name}
-                        </span>
+                <Reveal key={industry.id} delay={idx * 0.04} className="h-full">
+                  <TactileMotion className="h-full">
+                    <article className="light-card rounded-3xl p-7 h-full flex flex-col justify-between space-y-6">
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <h2 className="text-2xl font-semibold tracking-tight text-white">
+                            {industry.name}
+                          </h2>
+                          <span
+                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border"
+                            style={{
+                              backgroundColor: cookie.onDarkTint,
+                              borderColor: `${cookie.color}45`,
+                              color: cookie.color,
+                            }}
+                          >
+                            <CookieOrb color={cookie.color} size="xs" pulse={false} />
+                            {cookie.name}
+                          </span>
+                        </div>
+
+                        <div className="rounded-2xl bg-[#090F20] p-4 border border-[#F7F4EE]/10">
+                          <p className="text-sm font-medium text-[#F7F4EE] leading-relaxed">
+                            {industry.example}
+                          </p>
+                        </div>
+
+                        <p className="text-sm text-[#BDBDBD] leading-relaxed">{industry.summary}</p>
                       </div>
 
-                      <div className="rounded-2xl bg-[#F7F4EE] p-4 border border-[#101B36]/8">
-                        <p className="text-sm font-medium text-[#101B36] leading-relaxed">
-                          {industry.example}
-                        </p>
-                      </div>
-
-                      <p className="text-sm text-[#4A556D] leading-relaxed">{industry.summary}</p>
-                    </div>
-
-                    <Link
-                      to="/book-demo"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#101B36] hover:text-[#4A556D]"
-                    >
-                      Book a demo for {industry.name.toLowerCase()}
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
-                  </article>
+                      <Link
+                        to="/book-demo"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E9CF9F] hover:text-[#F2DFB9]"
+                      >
+                        Book a demo for {industry.name.toLowerCase()}
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    </article>
+                  </TactileMotion>
                 </Reveal>
               );
             })}
 
             {/* Fill remaining 2 desktop columns on row 3 so the grid ends cleanly */}
             <Reveal delay={0.28} className="md:col-span-2 lg:col-span-2">
-              <div className="h-full rounded-3xl bg-[#101B36] text-[#F7F4EE] p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="h-full rounded-3xl bg-[#080D1C] border border-[#F7F4EE]/14 text-[#F7F4EE] p-7 sm:p-8 flex flex-col justify-between gap-6">
                 <div className="space-y-3">
                   <span className="inline-flex items-center rounded-full bg-[#E9CF9F]/15 px-3 py-1 text-xs font-semibold text-[#E9CF9F]">
                     Custom workflow
@@ -116,8 +122,9 @@ export const IndustriesPage: React.FC = () => {
       </section>
 
       {/* CTA (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-14 sm:py-16">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-6">
+      <section className="relative overflow-hidden abyss-section text-[#F7F4EE] py-14 sm:py-16">
+        <AmbientBackdrop variant="dark" />
+        <div className="relative mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-6">
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             Don&apos;t see your industry listed? <span className="font-serif-italic text-[#E9CF9F]">Let&apos;s talk.</span>
           </h2>

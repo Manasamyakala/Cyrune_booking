@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Layout } from './components/Layout';
+import { MagicWandCursor } from './components/MagicWandCursor';
+import { LogoIntroOverlay } from './components/LogoIntroOverlay';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { CookiesPage } from './pages/CookiesPage';
@@ -14,10 +16,16 @@ import { TermsPage } from './pages/TermsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export const App: React.FC = () => {
+  const [introVisible, setIntroVisible] = useState(true);
+  const closeIntro = useCallback(() => setIntroVisible(false), []);
+  const replayIntro = useCallback(() => setIntroVisible(true), []);
+
   return (
     <MotionConfig reducedMotion="user">
+      <MagicWandCursor />
+      <LogoIntroOverlay visible={introVisible} onComplete={closeIntro} />
       <BrowserRouter>
-        <Layout>
+        <Layout onLogoClick={replayIntro}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />

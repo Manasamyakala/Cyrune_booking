@@ -32,9 +32,23 @@ export const CookieOrb: React.FC<CookieOrbProps> = ({
       style={{
         width: px,
         height: px,
-        background: `radial-gradient(circle at 32% 28%, #FFFFFF 0%, ${color} 48%, ${color}CC 100%)`,
-        boxShadow: `0 0 ${Math.round(px * 0.7)}px ${color}66`,
+        background: `radial-gradient(circle at 30% 28%, #FFFFFF 0%, ${color} 52%, ${color}D9 100%)`,
+        boxShadow: `0 0 ${Math.round(px * 0.85)}px ${color}80, 0 0 0 ${
+          px >= 24 ? 3 : 2
+        }px ${color}24`,
+        border: '1px solid rgba(255,255,255,0.55)',
       }}
-    />
+    >
+      <span
+        className="pointer-events-none absolute rounded-full bg-white/85"
+        style={{
+          width: Math.max(3, Math.round(px * 0.24)),
+          height: Math.max(3, Math.round(px * 0.24)),
+          top: '18%',
+          left: '22%',
+          filter: 'blur(0.4px)',
+        }}
+      />
+    </span>
   );
 };

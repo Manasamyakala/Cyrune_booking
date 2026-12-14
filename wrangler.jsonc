@@ -12,8 +12,8 @@
   },
   "vars": {
     "PUBLIC_SITE_URL": "https://cyrunecreative.com",
-    "CYRUNE_NOTIFY_EMAIL": "cyrunecreative.team1@gmail.com",
-    "EMAIL_FROM": "Cyrune <cyrunecreative.team1@gmail.com>",
+    "CYRUNE_NOTIFY_EMAIL": "cyrunesupportt@gmail.com",
+    "EMAIL_FROM": "Cyrune <cyrunesupportt@gmail.com>",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGfi3kRk-woYGTO2"
   }
 }

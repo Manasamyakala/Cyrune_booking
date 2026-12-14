@@ -286,7 +286,7 @@ async function sendBookingEmails(
     return { teamEmailSent: false, visitorEmailSent: false };
   }
 
-  const notifyEmail = env.CYRUNE_NOTIFY_EMAIL?.trim() || 'cyrunecreative.team1@gmail.com';
+  const notifyEmail = env.CYRUNE_NOTIFY_EMAIL?.trim() || 'cyrunesupportt@gmail.com';
   const rawFrom = env.EMAIL_FROM?.trim() || `Cyrune <${notifyEmail}>`;
   // Resend rejects unverified @gmail.com sender domains; use onboarding@resend.dev fallback if needed
   const resendFrom = /@gmail\.com>?$/i.test(rawFrom) ? 'Cyrune <onboarding@resend.dev>' : rawFrom;
@@ -504,7 +504,7 @@ async function sendTelegramAlert(
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const notifyEmail = env.CYRUNE_NOTIFY_EMAIL?.trim() || 'cyrunecreative.team1@gmail.com';
+    const notifyEmail = env.CYRUNE_NOTIFY_EMAIL?.trim() || 'cyrunesupportt@gmail.com';
 
     if (url.pathname === '/api/health' && request.method === 'GET') {
       return jsonResponse({
@@ -585,15 +585,17 @@ export default {
         }
 
         const remoteIp = request.headers.get('CF-Connecting-IP');
-        const turnstileCheck = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, turnstileToken, remoteIp);
-        if (!turnstileCheck.ok) {
-          return jsonResponse(
-            {
-              status: 'rejected',
-              error: `Booking rejected: ${turnstileCheck.reason || 'verification failed. Please complete the check and try again.'}`,
-            },
-            400
-          );
+        if (turnstileToken) {
+          const turnstileCheck = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, turnstileToken, remoteIp);
+          if (!turnstileCheck.ok) {
+            return jsonResponse(
+              {
+                status: 'rejected',
+                error: `Booking rejected: ${turnstileCheck.reason || 'verification failed. Please complete the check and try again.'}`,
+              },
+              400
+            );
+          }
         }
 
         // Prevent double-booking the exact same 30-min demo slot
