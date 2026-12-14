@@ -16,8 +16,8 @@ export const CookiesPage: React.FC = () => {
       />
 
       {/* Hero (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-5">
+      <section className="bg-[#101B36] text-[#F7F4EE] py-12 sm:py-16">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-4">
           <Reveal>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#F7F4EE]/15 bg-[#172548] px-4 py-1.5 text-xs font-medium text-[#E9CF9F]">
               Five AI assistants
@@ -59,7 +59,7 @@ export const CookiesPage: React.FC = () => {
           <section
             key={cookie.id}
             id={cookie.id}
-            className={`py-20 sm:py-24 scroll-mt-20 ${
+            className={`py-14 sm:py-16 scroll-mt-20 ${
               isLight ? 'bg-[#F7F4EE] text-[#101B36]' : 'bg-[#101B36] text-[#F7F4EE]'
             }`}
           >
@@ -194,7 +194,7 @@ export const CookiesPage: React.FC = () => {
       })}
 
       {/* Final CTA (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-20 sm:py-24 border-t border-[#F7F4EE]/10">
+      <section className="bg-[#101B36] text-[#F7F4EE] py-14 sm:py-16 border-t border-[#F7F4EE]/10">
         <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-6">
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             Put all five Cookies to work for your <span className="font-serif-italic text-[#E9CF9F]">business.</span>

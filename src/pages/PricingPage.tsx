@@ -16,8 +16,8 @@ export const PricingPage: React.FC = () => {
       />
 
       {/* Hero (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-5">
+      <section className="bg-[#101B36] text-[#F7F4EE] py-12 sm:py-16">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-4">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
               Pricing
@@ -37,10 +37,10 @@ export const PricingPage: React.FC = () => {
       </section>
 
       {/* Plan Explanation — No prices or numbers (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-20 sm:py-28">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      <section className="bg-[#F7F4EE] text-[#101B36] py-12 sm:py-18">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8 space-y-8">
           <Reveal>
-            <div className="light-card rounded-3xl p-8 sm:p-12 space-y-10">
+            <div className="light-card rounded-3xl p-7 sm:p-10 space-y-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-7 space-y-5">
                   <span className="inline-flex items-center gap-2 rounded-full bg-[#101B36] px-3.5 py-1.5 text-xs font-semibold text-[#E9CF9F]">
@@ -115,6 +115,37 @@ export const PricingPage: React.FC = () => {
               </div>
             </div>
           </Reveal>
+
+          {/* 3-step getting started strip — adds clarity with zero prices/numbers */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="light-card rounded-2xl p-6 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0D7A6B]">
+                Step 1 · Demo call
+              </p>
+              <h3 className="text-lg font-semibold text-[#101B36]">Pick the Cookies you need</h3>
+              <p className="text-sm text-[#4A556D] leading-relaxed">
+                Start small with Nila and Ori or activate all five assistants based on how customers reach you today.
+              </p>
+            </div>
+            <div className="light-card rounded-2xl p-6 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0D7A6B]">
+                Step 2 · Done-for-you setup
+              </p>
+              <h3 className="text-lg font-semibold text-[#101B36]">Zero technical effort</h3>
+              <p className="text-sm text-[#4A556D] leading-relaxed">
+                Our team configures your calendar hours, business rules, and reply style—free setup for founding customers.
+              </p>
+            </div>
+            <div className="light-card rounded-2xl p-6 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0D7A6B]">
+                Step 3 · Telegram control
+              </p>
+              <h3 className="text-lg font-semibold text-[#101B36]">Pause or expand anytime</h3>
+              <p className="text-sm text-[#4A556D] leading-relaxed">
+                Add or pause Cookies as your business volume changes, while staying one tap away on Telegram.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </>

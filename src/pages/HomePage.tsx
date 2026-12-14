@@ -20,7 +20,7 @@ export const HomePage: React.FC = () => {
       />
 
       {/* 1. HERO (Dark Navy) */}
-      <section className="relative overflow-hidden bg-[#101B36] text-[#F7F4EE] pt-12 pb-20 sm:pt-20 sm:pb-28">
+      <section className="relative overflow-hidden bg-[#101B36] text-[#F7F4EE] pt-10 pb-14 sm:pt-14 sm:pb-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-0 right-0 h-[420px] w-[420px] rounded-full opacity-20 blur-3xl"
@@ -88,9 +88,9 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 2. THE PROBLEM (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-20 sm:py-28">
+      <section className="bg-[#F7F4EE] text-[#101B36] py-14 sm:py-18">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
               <Reveal>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
@@ -106,6 +106,22 @@ export const HomePage: React.FC = () => {
                 <p className="text-lg text-[#4A556D] leading-relaxed max-w-xl">
                   When you are with a patient, on a site visit, or closed for the night, messages wait. By morning, that customer has already booked somewhere else.
                 </p>
+              </Reveal>
+              <Reveal delay={0.14}>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  <div className="rounded-2xl bg-white/70 border border-[#101B36]/10 p-4 space-y-1">
+                    <p className="text-xs font-semibold text-[#0D7A6B]">About 1 minute</p>
+                    <p className="text-xs text-[#4A556D] leading-relaxed">Warm replies go out day and night without delay.</p>
+                  </div>
+                  <div className="rounded-2xl bg-white/70 border border-[#101B36]/10 p-4 space-y-1">
+                    <p className="text-xs font-semibold text-[#0D7A6B]">Zero guesswork</p>
+                    <p className="text-xs text-[#4A556D] leading-relaxed">Important replies wait for your one-tap Telegram approval.</p>
+                  </div>
+                  <div className="rounded-2xl bg-white/70 border border-[#101B36]/10 p-4 space-y-1">
+                    <p className="text-xs font-semibold text-[#0D7A6B]">Every channel</p>
+                    <p className="text-xs text-[#4A556D] leading-relaxed">Bookings, follow-ups, and reminders stay in one calm flow.</p>
+                  </div>
+                </div>
               </Reveal>
             </div>
 
@@ -126,8 +142,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 3. MEET THE COOKIES (Dark Navy) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-12">
+      <section className="bg-[#101B36] text-[#F7F4EE] py-14 sm:py-18">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-9">
           <div className="max-w-2xl space-y-4">
             <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
@@ -187,8 +203,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 4. HOW IT WORKS (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-12">
+      <section className="bg-[#F7F4EE] text-[#101B36] py-14 sm:py-18">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-9">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-4">
               <Reveal>
@@ -220,7 +236,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. OWNER STAYS IN CONTROL (Dark Navy) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-20 sm:py-28">
+      <section className="bg-[#101B36] text-[#F7F4EE] py-14 sm:py-18">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
@@ -273,8 +289,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. INDUSTRIES (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-10">
+      <section className="bg-[#F7F4EE] text-[#101B36] py-14 sm:py-18">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-4">
               <Reveal>
@@ -338,10 +354,10 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 7. FOUNDING CUSTOMERS (Dark Navy) */}
-      <section className="bg-[#0B1328] text-[#F7F4EE] py-24 sm:py-32">
+      <section className="bg-[#0B1328] text-[#F7F4EE] py-14 sm:py-18">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
-            <div className="rounded-3xl border border-[#F7F4EE]/12 bg-[#101B36] p-8 sm:p-14 lg:p-16 flex flex-col md:flex-row md:items-center justify-between gap-10 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)]">
+            <div className="rounded-3xl border border-[#F7F4EE]/12 bg-[#101B36] p-8 sm:p-11 lg:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)]">
               <div className="space-y-5 max-w-2xl">
                 <span className="inline-flex items-center gap-2 rounded-full bg-[#E9CF9F]/15 px-4 py-1.5 text-xs font-semibold text-[#E9CF9F]">
                   <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
@@ -369,7 +385,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 8. FINAL CALL TO ACTION (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-20 sm:py-28">
+      <section className="bg-[#F7F4EE] text-[#101B36] py-14 sm:py-18">
         <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-6">
           <Reveal>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.12] text-balance">

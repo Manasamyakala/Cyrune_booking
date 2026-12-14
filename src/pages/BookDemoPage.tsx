@@ -1,8 +1,22 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import { Calendar, Clock, CheckCircle2, XCircle, Send, Mail, FileCheck2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  Calendar,
+  Clock,
+  CheckCircle2,
+  XCircle,
+  Send,
+  Mail,
+  FileCheck2,
+  ArrowRight,
+  Phone,
+  Sparkles,
+  MessageSquare,
+} from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { Reveal } from '../components/MotionPrimitives';
 import { TurnstileWidget } from '../components/TurnstileWidget';
+import { CookieOrb } from '../components/CookieOrb';
 import {
   DEMO_HOURS_SLOTS_24,
   DateTimePicker,
@@ -12,7 +26,7 @@ import {
   getNowInIst,
   isTimeInPastForDate,
 } from '../components/DateTimePicker';
-import { BRAND, INDUSTRY_DROPDOWN_OPTIONS } from '../data/cyruneData';
+import { BRAND, COOKIES, INDUSTRY_DROPDOWN_OPTIONS } from '../data/cyruneData';
 
 function getInitialDateAndTime(): { dateYmd: string; time24: string } {
   const now = getNowInIst();
@@ -257,8 +271,8 @@ export const BookDemoPage: React.FC = () => {
       />
 
       {/* Hero (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-14 sm:py-20">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-4">
+      <section className="bg-[#101B36] text-[#F7F4EE] py-10 sm:py-14">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-3">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
               Book a demo
@@ -278,8 +292,8 @@ export const BookDemoPage: React.FC = () => {
       </section>
 
       {/* Main Booking + Backup Contact Form (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <section className="bg-[#F7F4EE] text-[#101B36] py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
           {/* 1. BOOK A DEMO (MAIN ACTION) */}
           <div className="lg:col-span-7 light-card rounded-3xl p-6 sm:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#101B36]/10">
@@ -378,6 +392,86 @@ export const BookDemoPage: React.FC = () => {
                 >
                   Book another time
                 </button>
+
+                {/* Post-booking engaging guide so no dead space remains */}
+                <div className="pt-4 border-t border-[#101B36]/12 space-y-5">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#101B36]">
+                      <Sparkles className="w-3.5 h-3.5 text-[#0D7A6B]" aria-hidden="true" />
+                      <span>What happens on your 30-minute demo</span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="rounded-xl bg-white border border-[#101B36]/10 p-3.5 space-y-1">
+                        <span className="text-[11px] font-semibold text-[#0D7A6B]">1. Live fit check</span>
+                        <p className="text-xs text-[#101B36] font-medium">Tailored to {demoReceipt.industry}</p>
+                        <p className="text-[11px] text-[#4A556D] leading-relaxed">
+                          See how your enquiries and bookings look inside {demoReceipt.businessName}.
+                        </p>
+                      </div>
+                      <div className="rounded-xl bg-white border border-[#101B36]/10 p-3.5 space-y-1">
+                        <span className="text-[11px] font-semibold text-[#0D7A6B]">2. Telegram control</span>
+                        <p className="text-xs text-[#101B36] font-medium">Approve, Edit, Take over</p>
+                        <p className="text-[11px] text-[#4A556D] leading-relaxed">
+                          Test tapping through real customer message drafts straight from your phone.
+                        </p>
+                      </div>
+                      <div className="rounded-xl bg-white border border-[#101B36]/10 p-3.5 space-y-1">
+                        <span className="text-[11px] font-semibold text-[#0D7A6B]">3. Founding setup</span>
+                        <p className="text-xs text-[#101B36] font-medium">Zero setup cost</p>
+                        <p className="text-[11px] text-[#4A556D] leading-relaxed">
+                          Our team connects your channels and calendar so you launch smoothly.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl bg-[#101B36] text-[#F7F4EE] p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="text-xs font-semibold text-[#E9CF9F]">
+                        Meet your five Cookies before the call
+                      </span>
+                      <Link
+                        to="/cookies"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#F7F4EE] hover:text-[#E9CF9F] transition-colors"
+                      >
+                        Explore all five
+                        <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                      </Link>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                      {COOKIES.map((cookie) => (
+                        <Link
+                          key={cookie.name}
+                          to="/cookies"
+                          className="rounded-lg bg-[#1A2A52]/80 border border-[#F7F4EE]/10 px-2.5 py-2 flex items-center gap-2 hover:border-[#E9CF9F]/40 transition-colors"
+                        >
+                          <CookieOrb color={cookie.color} size="xs" pulse={false} />
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-[#F7F4EE] truncate">{cookie.name}</p>
+                            <p className="text-[10px] text-[#F7F4EE]/65 truncate">{cookie.job}</p>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4A556D] pt-1">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Phone className="w-3.5 h-3.5 text-[#101B36]" aria-hidden="true" />
+                      Need to reschedule? Call{' '}
+                      <a href={BRAND.phoneHref} className="font-semibold text-[#101B36] hover:underline">
+                        {BRAND.phone}
+                      </a>
+                    </span>
+                    <Link
+                      to="/how-it-works"
+                      className="inline-flex items-center gap-1 font-semibold text-[#101B36] hover:underline"
+                    >
+                      See how replies are approved
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             ) : (
               <form onSubmit={submitDemo} className="space-y-5">
@@ -562,6 +656,53 @@ export const BookDemoPage: React.FC = () => {
                 >
                   Send another message
                 </button>
+
+                {/* Post-enquiry next steps so no dead space remains */}
+                <div className="pt-4 border-t border-[#101B36]/12 space-y-4">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#101B36]">
+                      <MessageSquare className="w-3.5 h-3.5 text-[#0D7A6B]" aria-hidden="true" />
+                      <span>Before we call you back</span>
+                    </div>
+                    <ul className="space-y-2 text-xs text-[#101B36]">
+                      <li className="rounded-xl bg-white border border-[#101B36]/10 px-3.5 py-2.5 flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0D7A6B] shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>Our team reviews what enquiries {contactReceipt.businessName} handles daily.</span>
+                      </li>
+                      <li className="rounded-xl bg-white border border-[#101B36]/10 px-3.5 py-2.5 flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0D7A6B] shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>We reach out on <strong>{contactReceipt.phone}</strong> within one working day.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="rounded-xl bg-[#101B36] text-[#F7F4EE] p-4 space-y-2.5">
+                    <p className="text-xs font-semibold text-[#E9CF9F]">Helpful pages while you wait</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      <Link
+                        to="/cookies"
+                        className="inline-flex items-center justify-between rounded-lg bg-[#1A2A52]/80 border border-[#F7F4EE]/10 px-3 py-2 hover:border-[#E9CF9F]/40 transition-colors"
+                      >
+                        <span>Meet the 5 Cookies</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#E9CF9F]" aria-hidden="true" />
+                      </Link>
+                      <Link
+                        to="/how-it-works"
+                        className="inline-flex items-center justify-between rounded-lg bg-[#1A2A52]/80 border border-[#F7F4EE]/10 px-3 py-2 hover:border-[#E9CF9F]/40 transition-colors"
+                      >
+                        <span>How approval works</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#E9CF9F]" aria-hidden="true" />
+                      </Link>
+                    </div>
+                    <p className="text-[11px] text-[#F7F4EE]/75 pt-1 flex items-center gap-1.5">
+                      <Phone className="w-3 h-3 text-[#E9CF9F]" aria-hidden="true" />
+                      Prefer calling now? Reach{' '}
+                      <a href={BRAND.phoneHref} className="font-semibold text-[#E9CF9F] hover:underline">
+                        {BRAND.phone}
+                      </a>
+                    </p>
+                  </div>
+                </div>
               </div>
             ) : (
               <form onSubmit={submitContact} className="space-y-4">

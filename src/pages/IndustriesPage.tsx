@@ -16,8 +16,8 @@ export const IndustriesPage: React.FC = () => {
       />
 
       {/* Hero (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-5">
+      <section className="bg-[#101B36] text-[#F7F4EE] py-12 sm:py-16">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-4">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
               Industries
@@ -37,7 +37,7 @@ export const IndustriesPage: React.FC = () => {
       </section>
 
       {/* Industry Cards (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-20 sm:py-24">
+      <section className="bg-[#F7F4EE] text-[#101B36] py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {INDUSTRIES.map((industry, idx) => {
@@ -82,12 +82,41 @@ export const IndustriesPage: React.FC = () => {
                 </Reveal>
               );
             })}
+
+            {/* Fill remaining 2 desktop columns on row 3 so the grid ends cleanly */}
+            <Reveal delay={0.28} className="md:col-span-2 lg:col-span-2">
+              <div className="h-full rounded-3xl bg-[#101B36] text-[#F7F4EE] p-7 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="space-y-3">
+                  <span className="inline-flex items-center rounded-full bg-[#E9CF9F]/15 px-3 py-1 text-xs font-semibold text-[#E9CF9F]">
+                    Custom workflow
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F7F4EE]">
+                    Your business too.
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#F7F4EE]/75 leading-relaxed max-w-xl">
+                    If customers message you before buying—whether you run a dental clinic, coaching centre, bridal studio, repair service, or boutique firm—our team configures your Cookies around the exact questions your customers ask.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#F7F4EE]/12">
+                  <span className="text-xs text-[#F7F4EE]/70">
+                    Free onboarding setup for founding businesses
+                  </span>
+                  <Link
+                    to="/book-demo"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#E9CF9F] px-6 py-2.5 text-sm font-semibold text-[#101B36] hover:bg-[#F2DFB9] transition-colors"
+                  >
+                    See your industry live
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* CTA (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-20 sm:py-24">
+      <section className="bg-[#101B36] text-[#F7F4EE] py-14 sm:py-16">
         <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-6">
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             Don&apos;t see your industry listed? <span className="font-serif-italic text-[#E9CF9F]">Let&apos;s talk.</span>

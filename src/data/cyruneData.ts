@@ -32,7 +32,10 @@ export interface FaqItem {
 
 export const BRAND = {
   name: 'Cyrune',
+  legalName: 'Cyrune Creative',
   email: 'cyrunecreative.team1@gmail.com',
+  phone: '9908221370',
+  phoneHref: 'tel:+919908221370',
   domain: 'https://cyrunecreative.com',
   oneLiner:
     'A team of five AI assistants, called Cookies, that reply to every customer enquiry within about a minute, book appointments and follow up, while the owner stays in control from their phone.',
@@ -222,6 +225,31 @@ export const HOW_IT_WORKS_FAQ: FaqItem[] = [
     question: 'Can I turn a Cookie off?',
     answer:
       'Yes. You stay in complete control. You can pause any Cookie, switch to manual replies, or take over any conversation yourself with one tap.',
+  },
+  {
+    question: 'How fast do the Cookies reply to customers?',
+    answer:
+      'Nila and Ori acknowledge new enquiries within seconds, day or night. If a reply needs your confirmation first, your Telegram draft arrives immediately so customers never wait hours for an update.',
+  },
+  {
+    question: 'What happens if a Cookie is not sure how to reply?',
+    answer:
+      'It never guesses on pricing, medical advice, or special promises. Whenever a question is outside what you approved, it holds the reply and pings you on Telegram with a suggested draft for your tap.',
+  },
+  {
+    question: 'Can I start with just one or two Cookies?',
+    answer:
+      'Yes. Many owners begin with Nila for incoming enquiries and Ori for bookings and reminders, then switch on Milo, Luma, or Tavi as their workflow grows.',
+  },
+  {
+    question: 'How does Luma handle unhappy customers or bad reviews?',
+    answer:
+      'Luma checks satisfaction quietly before anyone posts publicly. If a customer feels upset, she flags you privately right away with the full context so you can fix it before it becomes a public complaint.',
+  },
+  {
+    question: 'How long does setup take for my business?',
+    answer:
+      'We set everything up with you on a short onboarding call—connecting your channels, calendar hours, and reply tone—so your Cookies are ready to assist without disrupting your daily routine.',
   },
 ];
 

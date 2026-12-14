@@ -120,40 +120,78 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         {children}
       </main>
 
-      {/* Consistent Footer across all 8 pages */}
+      {/* Consistent Footer across all pages */}
       <footer className="border-t border-[#F7F4EE]/10 bg-[#0B1328] text-[#F7F4EE]">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-            <div className="space-y-3 max-w-md">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
+            <div className="md:col-span-5 space-y-3">
               <Link to="/" aria-label="Cyrune home">
                 <Logo variant="dark" size="sm" />
               </Link>
-              <p className="text-sm text-[#F7F4EE]/70 leading-relaxed">
+              <p className="text-sm text-[#F7F4EE]/70 leading-relaxed max-w-sm">
                 Five AI assistants that reply in a minute, book appointments, and keep you in control from your phone.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 text-sm">
-              <a
-                href={`mailto:${BRAND.email}`}
-                className="text-[#E9CF9F] hover:underline font-medium"
-              >
-                {BRAND.email}
-              </a>
-              <div className="flex items-center gap-6 text-[#F7F4EE]/75">
-                <Link to="/privacy" className="hover:text-[#F7F4EE] transition-colors">
-                  Privacy Policy
+            <div className="md:col-span-4 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+                Navigation
+              </p>
+              <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#F7F4EE]/80">
+                <Link to="/" className="hover:text-[#F7F4EE] transition-colors">
+                  Home
                 </Link>
-                <Link to="/terms" className="hover:text-[#F7F4EE] transition-colors">
-                  Terms
+                {NAV_LINKS.map((link) => (
+                  <Link key={link.to} to={link.to} className="hover:text-[#F7F4EE] transition-colors">
+                    {link.label}
+                  </Link>
+                ))}
+                <Link to="/book-demo" className="hover:text-[#E9CF9F] text-[#E9CF9F] font-medium transition-colors">
+                  Book a demo
                 </Link>
+              </nav>
+            </div>
+
+            <div className="md:col-span-3 space-y-3 text-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+                Contact
+              </p>
+              <div className="space-y-2">
+                <a
+                  href={`mailto:${BRAND.email}`}
+                  className="block text-[#F7F4EE]/85 hover:text-[#E9CF9F] transition-colors break-all"
+                >
+                  {BRAND.email}
+                </a>
+                <a
+                  href={BRAND.phoneHref}
+                  className="block text-[#F7F4EE]/85 hover:text-[#E9CF9F] transition-colors font-medium"
+                >
+                  {BRAND.phone}
+                </a>
               </div>
             </div>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-[#F7F4EE]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#F7F4EE]/55">
-            <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
-            <p>Replies in about a minute. Owner always in control.</p>
+          <div className="mt-10 pt-6 border-t border-[#F7F4EE]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#F7F4EE]/65">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>
+                © {Math.max(2026, new Date().getFullYear())} {BRAND.legalName}. All rights reserved.
+              </span>
+              <span aria-hidden="true">·</span>
+              <Link to="/privacy" className="hover:text-[#F7F4EE] transition-colors">
+                Privacy Policy
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link to="/terms" className="hover:text-[#F7F4EE] transition-colors">
+                Terms of Service
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link to="/book-demo" className="hover:text-[#F7F4EE] transition-colors">
+                Contact
+              </Link>
+            </div>
+            <p className="text-[#F7F4EE]/55">Replies in about a minute. Owner always in control.</p>
           </div>
         </div>
       </footer>

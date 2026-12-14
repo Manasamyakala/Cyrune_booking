@@ -19,8 +19,8 @@ export const HowItWorksPage: React.FC = () => {
       />
 
       {/* Hero (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-5">
+      <section className="bg-[#101B36] text-[#F7F4EE] py-12 sm:py-16">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-4">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
               How it works
@@ -40,9 +40,9 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* Full Message Journey (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-10">
-          <div className="max-w-2xl space-y-3">
+      <section className="bg-[#F7F4EE] text-[#101B36] py-14 sm:py-18">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-8">
+          <div className="max-w-2xl space-y-2.5">
             <Reveal>
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
                 The full message <span className="font-serif-italic">journey</span>
@@ -59,10 +59,10 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* Approval Loop (Dark) */}
-      <section className="bg-[#101B36] text-[#F7F4EE] py-20 sm:py-24">
+      <section className="bg-[#101B36] text-[#F7F4EE] py-14 sm:py-18">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-4">
               <Reveal>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
                   The approval loop
@@ -98,53 +98,81 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* Short FAQ (Light) */}
-      <section className="bg-[#F7F4EE] text-[#101B36] py-20 sm:py-24">
-        <div className="mx-auto max-w-3xl px-5 sm:px-8 space-y-10">
-          <div className="text-center space-y-3">
-            <Reveal>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
-                Common <span className="font-serif-italic">questions</span>
-              </h2>
-            </Reveal>
-          </div>
+      <section className="bg-[#F7F4EE] text-[#101B36] py-14 sm:py-18">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-4 space-y-5">
+              <div className="space-y-2.5">
+                <Reveal>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
+                    FAQ
+                  </p>
+                </Reveal>
+                <Reveal delay={0.05}>
+                  <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
+                    Common <span className="font-serif-italic">questions</span>
+                  </h2>
+                </Reveal>
+                <Reveal delay={0.1}>
+                  <p className="text-sm sm:text-base text-[#4A556D] leading-relaxed">
+                    Everything business owners ask before putting Nila, Ori, Milo, Luma, and Tavi to work.
+                  </p>
+                </Reveal>
+              </div>
 
-          <div className="space-y-3">
-            {HOW_IT_WORKS_FAQ.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={item.question} className="light-card rounded-2xl overflow-hidden">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
+              <div className="rounded-3xl bg-[#101B36] text-[#F7F4EE] p-6 space-y-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#E9CF9F]">
+                  See it live
+                </p>
+                <p className="text-sm text-[#F7F4EE]/80 leading-relaxed">
+                  Want to test how your own customer messages flow through Telegram? Watch a 30-minute walkthrough tailored to your business.
+                </p>
+                <div className="flex flex-col gap-2.5">
+                  <Link
+                    to="/book-demo"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E9CF9F] px-6 py-3 text-sm font-semibold text-[#101B36] hover:bg-[#F2DFB9] transition-colors"
                   >
-                    <span className="text-lg font-semibold text-[#101B36]">{item.question}</span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-[#4A556D] transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-6 pb-6 text-base text-[#4A556D] leading-relaxed">
-                      {item.answer}
-                    </div>
-                  )}
+                    Book a demo
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to="/cookies"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F7F4EE]/20 px-6 py-2.5 text-xs font-semibold text-[#F7F4EE] hover:bg-[#F7F4EE]/10 transition-colors"
+                  >
+                    Meet all five Cookies
+                  </Link>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            </div>
 
-          <div className="pt-4 text-center">
-            <Link
-              to="/book-demo"
-              className="inline-flex items-center gap-2 rounded-full bg-[#101B36] px-7 py-3.5 text-sm font-semibold text-[#F7F4EE] hover:bg-[#1A2A52] transition-colors"
-            >
-              Book a demo
-              <ArrowRight className="w-4 h-4 text-[#E9CF9F]" aria-hidden="true" />
-            </Link>
+            <div className="lg:col-span-8 space-y-3">
+              {HOW_IT_WORKS_FAQ.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={item.question} className="light-card rounded-2xl overflow-hidden">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left"
+                    >
+                      <span className="text-base sm:text-lg font-semibold text-[#101B36]">{item.question}</span>
+                      <ChevronDown
+                        className={`w-5 h-5 text-[#4A556D] shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-6 pb-5 text-sm sm:text-base text-[#4A556D] leading-relaxed border-t border-[#101B36]/8 pt-3.5">
+                        {item.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

@@ -6,46 +6,49 @@ export const TermsPage: React.FC = () => {
   return (
     <>
       <PageMeta
-        title="Terms of Service — Cyrune"
-        description="Terms governing the use of the Cyrune website and demo requests."
+        title="Terms of Service — Cyrune Creative"
+        description="Website-use terms for Cyrune Creative."
         path="/terms"
       />
 
       <section className="bg-[#101B36] text-[#F7F4EE] py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-5 sm:px-8 space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
-            Legal (Draft placeholder — awaiting final review)
+            {BRAND.legalName}
           </p>
           <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">Terms of Service</h1>
+          <p className="text-sm text-[#F7F4EE]/70">
+            Basic terms for using the {BRAND.legalName} website.
+          </p>
         </div>
       </section>
 
       <section className="bg-[#F7F4EE] text-[#101B36] py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-5 sm:px-8 space-y-8 text-base text-[#4A556D] leading-relaxed">
-          <div className="rounded-2xl border border-[#101B36]/15 bg-white p-5 text-sm text-[#101B36]">
-            <strong>Draft Notice:</strong> This placeholder terms document will be finalized and approved before public launch.
-          </div>
-
           <div className="space-y-3">
-            <h2 className="text-xl font-semibold text-[#101B36]">1. Website use</h2>
+            <h2 className="text-xl font-semibold text-[#101B36]">1. Using this website</h2>
             <p>
-              This website provides information about Cyrune&apos;s AI assistants for businesses and allows business owners to request a demo or contact our team.
+              This website is operated by {BRAND.legalName} to explain how our AI assistants work and to let business owners book a demo or request a call back. You agree to submit accurate contact details and not misuse our forms or automated protection checks.
             </p>
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-xl font-semibold text-[#101B36]">2. Service agreements</h2>
+            <h2 className="text-xl font-semibold text-[#101B36]">2. Brand &amp; content</h2>
             <p>
-              Active business deployments of Cyrune are governed by a separate written onboarding agreement shared with each customer prior to activation.
+              The {BRAND.name} name, logo, colours, Cookie names (Nila, Ori, Milo, Luma, and Tavi), and website copy belong to {BRAND.legalName} and may not be copied or reused without permission.
             </p>
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-xl font-semibold text-[#101B36]">3. Contact</h2>
+            <h2 className="text-xl font-semibold text-[#101B36]">3. Service agreements &amp; contact</h2>
             <p>
-              For questions about these terms, contact us at{' '}
+              Active business deployments are covered by separate onboarding terms agreed with each business. For questions, email{' '}
               <a href={`mailto:${BRAND.email}`} className="font-semibold text-[#101B36] underline">
                 {BRAND.email}
+              </a>{' '}
+              or call{' '}
+              <a href={BRAND.phoneHref} className="font-semibold text-[#101B36] underline">
+                {BRAND.phone}
               </a>
               .
             </p>
