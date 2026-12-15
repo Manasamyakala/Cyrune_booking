@@ -49,7 +49,7 @@ export const AnimatedFlow: React.FC<AnimatedFlowProps> = ({ theme = 'dark' }) =>
     return () => window.clearInterval(timer);
   }, [prefersReducedMotion]);
 
-  const isDark = theme === 'dark';
+  const isDark = theme === 'dark' || theme === 'light';
 
   return (
     <div className="space-y-6">

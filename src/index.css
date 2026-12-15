@@ -49,35 +49,35 @@
   text-wrap: balance;
 }
 
-/* Crisp white card with subtle navy ink border */
+/* Elevated deep royal-blue card surfaces */
 .navy-card {
-  background: #ffffff;
-  border: 1px solid rgba(16, 27, 54, 0.12);
-  box-shadow: 0 12px 34px -18px rgba(16, 27, 54, 0.14);
+  background: linear-gradient(180deg, rgba(22, 41, 87, 0.92) 0%, rgba(14, 28, 61, 0.96) 100%);
+  border: 1px solid rgba(247, 244, 238, 0.14);
+  box-shadow: 0 18px 46px -22px rgba(4, 10, 26, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease, box-shadow 280ms ease;
 }
 
 .abyss-section {
-  background: #ffffff;
+  background: linear-gradient(160deg, #0c1836 0%, #11224a 55%, #0d1a3b 100%);
 }
 
 .warm-canvas-section {
-  background-color: #ffffff;
-  background-image: radial-gradient(rgba(16, 27, 54, 0.045) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-color: #0f1f45;
+  background-image: radial-gradient(rgba(147, 197, 253, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
-/* Crisp white card on white sections */
+/* Crisp elevated royal-blue card across all sections */
 .light-card {
-  background: #ffffff;
-  border: 1px solid rgba(16, 27, 54, 0.12);
-  box-shadow: 0 12px 34px -18px rgba(16, 27, 54, 0.14);
+  background: linear-gradient(180deg, rgba(22, 41, 87, 0.92) 0%, rgba(14, 28, 61, 0.96) 100%);
+  border: 1px solid rgba(247, 244, 238, 0.14);
+  box-shadow: 0 18px 46px -22px rgba(4, 10, 26, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease, box-shadow 280ms ease;
 }
 
 .light-card:hover {
-  border-color: rgba(16, 27, 54, 0.22);
-  box-shadow: 0 18px 42px -20px rgba(16, 27, 54, 0.2);
+  border-color: rgba(233, 207, 159, 0.38);
+  box-shadow: 0 22px 54px -20px rgba(47, 212, 189, 0.22);
 }
 
 /* Gentle breathing glow on Cookie orbs */
@@ -171,7 +171,9 @@
 }
 
 .booking-vivid-bg {
-  background: #ffffff;
+  background: linear-gradient(135deg, #0d1938 0%, #132654 50%, #0f1e45 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 16s ease infinite;
 }
 
 .cookie-spectrum-bar {

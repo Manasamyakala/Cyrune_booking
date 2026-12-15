@@ -51,15 +51,15 @@ export const LogoIntroOverlay: React.FC<LogoIntroOverlayProps> = ({ visible, onC
             opacity: 0.9,
             transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[9990] flex flex-col items-center justify-center bg-white text-[#101B36] px-6 overflow-hidden"
+          className="fixed inset-0 z-[9990] flex flex-col items-center justify-center bg-[#0E1C3D] text-[#F7F4EE] px-6 overflow-hidden"
         >
-          {/* Ambient soft pastel aura on white */}
+          {/* Ambient blue & Cookie aura */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(circle at 50% 42%, rgba(47,212,189,0.12) 0%, rgba(233,207,159,0.16) 42%, rgba(255,255,255,0.98) 76%)',
+                'radial-gradient(circle at 50% 42%, rgba(98,182,234,0.22) 0%, rgba(47,212,189,0.12) 42%, rgba(14,28,61,0.96) 76%)',
             }}
           />
 
@@ -69,7 +69,7 @@ export const LogoIntroOverlay: React.FC<LogoIntroOverlayProps> = ({ visible, onC
             initial={{ scale: 0.55, opacity: 0 }}
             animate={{ scale: 1.15, opacity: [0, 0.45, 0.2] }}
             transition={{ duration: 1.8, ease: 'easeOut' }}
-            className="pointer-events-none absolute h-[320px] w-[320px] sm:h-[440px] sm:w-[440px] rounded-full border border-dashed border-[#101B36]/20"
+            className="pointer-events-none absolute h-[320px] w-[320px] sm:h-[440px] sm:w-[440px] rounded-full border border-dashed border-[#E9CF9F]/30"
           />
 
           <div className="relative z-10 flex flex-col items-center text-center max-w-2xl space-y-8">
@@ -80,9 +80,9 @@ export const LogoIntroOverlay: React.FC<LogoIntroOverlayProps> = ({ visible, onC
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="relative flex flex-col items-center"
             >
-              <div className="relative p-5 rounded-3xl bg-white border border-[#101B36]/12 shadow-[0_20px_60px_-20px_rgba(16,27,54,0.2)]">
+              <div className="relative p-5 rounded-3xl bg-[#152854] border border-[#F7F4EE]/15 shadow-[0_20px_60px_-20px_rgba(4,10,26,0.85)]">
                 <img
-                  src="/logo-light.png"
+                  src="/logo-dark.png"
                   alt="Cyrune"
                   className="h-14 sm:h-20 w-auto object-contain select-none"
                 />
@@ -91,7 +91,7 @@ export const LogoIntroOverlay: React.FC<LogoIntroOverlayProps> = ({ visible, onC
                 initial={{ opacity: 0, letterSpacing: '0.32em' }}
                 animate={{ opacity: 0.85, letterSpacing: '0.2em' }}
                 transition={{ delay: 0.25, duration: 0.6 }}
-                className="mt-4 text-[11px] sm:text-xs font-semibold uppercase text-[#4A556D]"
+                className="mt-4 text-[11px] sm:text-xs font-semibold uppercase text-[#E9CF9F]"
               >
                 Meet your five Cookies
               </motion.p>
@@ -110,20 +110,20 @@ export const LogoIntroOverlay: React.FC<LogoIntroOverlayProps> = ({ visible, onC
                     stiffness: 320,
                     damping: 20,
                   }}
-                  className="inline-flex items-center gap-2.5 rounded-full px-4 py-2 border bg-white shadow-sm"
+                  className="inline-flex items-center gap-2.5 rounded-full px-4 py-2 border bg-[#152854] shadow-sm"
                   style={{
-                    borderColor: `${cookie.color}88`,
+                    borderColor: `${cookie.color}77`,
                     boxShadow: `0 8px 20px -12px ${cookie.color}`,
                   }}
                 >
                   <CookieOrb color={cookie.color} size="sm" pulse={false} />
                   <div className="text-left leading-tight">
-                    <span className="block text-sm font-semibold text-[#101B36]">
+                    <span className="block text-sm font-semibold text-white">
                       {cookie.name}
                     </span>
                     <span
                       className="block text-[10px] font-semibold"
-                      style={{ color: cookie.onLightText }}
+                      style={{ color: cookie.color }}
                     >
                       {cookie.job}
                     </span>
@@ -136,7 +136,7 @@ export const LogoIntroOverlay: React.FC<LogoIntroOverlayProps> = ({ visible, onC
           <button
             type="button"
             onClick={onComplete}
-            className="relative z-10 mt-10 inline-flex items-center gap-1.5 rounded-full border border-[#101B36]/18 bg-white px-4 py-2 text-xs font-semibold text-[#101B36] hover:bg-[#101B36] hover:text-white transition-colors"
+            className="relative z-10 mt-10 inline-flex items-center gap-1.5 rounded-full border border-[#F7F4EE]/25 bg-[#152854] px-4 py-2 text-xs font-semibold text-[#F7F4EE] hover:bg-[#E9CF9F] hover:text-[#101B36] transition-colors"
           >
             Enter site
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

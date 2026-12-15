@@ -34,35 +34,35 @@ export const PageFlowBand: React.FC<PageFlowBandProps> = ({
       : PAGE_STEPS[PAGE_STEPS.length - 1];
 
   return (
-    <section className="relative overflow-hidden bg-white text-[#101B36] border-t border-[#101B36]/10 py-12 sm:py-14">
+    <section className="relative overflow-hidden abyss-section text-[#F7F4EE] border-t border-[#F7F4EE]/10 py-12 sm:py-14">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-8">
         {showMessageFlow && (
           <div className="space-y-4">
             <Reveal>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
                     How the flow works
                   </p>
-                  <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#101B36]">
-                    From first message to <span className="font-serif-italic">confirmed booking.</span>
+                  <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                    From first message to <span className="font-serif-italic text-[#E9CF9F]">confirmed booking.</span>
                   </h2>
                 </div>
                 <Link
                   to="/how-it-works"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#101B36] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E9CF9F] hover:underline"
                 >
                   Full walkthrough
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </Reveal>
-            <AnimatedFlow theme="light" />
+            <AnimatedFlow theme="dark" />
           </div>
         )}
 
         {/* Connected horizontal website page flow */}
-        <div className="rounded-2xl border border-[#101B36]/10 bg-[#F8FAFC] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="rounded-2xl border border-[#F7F4EE]/12 bg-[#162957]/85 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <nav aria-label="Site flow" className="flex flex-wrap items-center gap-2">
             {PAGE_STEPS.map((step, idx) => {
               const isCurrent = step.to === currentPath;
@@ -72,14 +72,14 @@ export const PageFlowBand: React.FC<PageFlowBandProps> = ({
                     to={step.to}
                     className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                       isCurrent
-                        ? 'bg-[#101B36] text-white shadow-sm'
-                        : 'bg-white text-[#4A556D] border border-[#101B36]/12 hover:border-[#101B36]/35 hover:text-[#101B36]'
+                        ? 'bg-[#E9CF9F] text-[#101B36] shadow-sm'
+                        : 'bg-[#0F1F45] text-[#C5D3EE] border border-[#F7F4EE]/14 hover:border-[#E9CF9F]/50 hover:text-white'
                     }`}
                   >
                     {idx + 1}. {step.label}
                   </Link>
                   {idx < PAGE_STEPS.length - 1 && (
-                    <ArrowRight className="w-3.5 h-3.5 text-[#4A556D]/50 hidden sm:inline" aria-hidden="true" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#E9CF9F]/50 hidden sm:inline" aria-hidden="true" />
                   )}
                 </React.Fragment>
               );
@@ -89,10 +89,10 @@ export const PageFlowBand: React.FC<PageFlowBandProps> = ({
           {nextStep && nextStep.to !== currentPath && (
             <Link
               to={nextStep.to}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#101B36] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1A2A52] transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E9CF9F] px-5 py-2.5 text-xs font-semibold text-[#101B36] hover:bg-[#F2DFB9] transition-colors shrink-0"
             >
               Next: {nextStep.label}
-              <ArrowRight className="w-3.5 h-3.5 text-[#E9CF9F]" aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           )}
         </div>

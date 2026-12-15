@@ -29,7 +29,7 @@ const CONSTELLATION_EDGES: Array<[number, number]> = [
   [4, 2],
 ];
 
-const PARTICLE_COLORS = ['#0D7A6B', '#1A71A8', '#8052FF', '#A17118', '#863B88', '#101B36'];
+const PARTICLE_COLORS = ['#2FD4BD', '#62B6EA', '#E9C88F', '#E59BE6', '#9D90F2', '#FFFFFF'];
 
 interface CookieConstellationProps {
   compact?: boolean;
@@ -155,36 +155,36 @@ export const CookieConstellation: React.FC<CookieConstellationProps> = ({ compac
 
   return (
     <section
-      className={`relative overflow-hidden bg-white text-[#101B36] border-t border-[#101B36]/10 ${
+      className={`relative overflow-hidden bg-[#0E1C3D] text-[#F7F4EE] border-t border-[#F7F4EE]/10 ${
         compact ? 'py-14 sm:py-18' : 'py-14 sm:py-20'
       }`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Subtle pastel Cookie aura on pure white */}
+      {/* Bioluminescent Cookie aura on deep blue */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-[8%] h-[420px] w-[420px] rounded-full opacity-20 blur-3xl animate-aurora"
+        className="pointer-events-none absolute -top-28 right-[8%] h-[420px] w-[420px] rounded-full opacity-30 blur-3xl animate-aurora"
         style={{
-          background: `radial-gradient(circle, ${activeCookie.color}44 0%, rgba(98,182,234,0.16) 48%, transparent 74%)`,
+          background: `radial-gradient(circle, ${activeCookie.color}55 0%, rgba(98,182,234,0.22) 48%, transparent 74%)`,
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 left-[4%] h-[360px] w-[360px] rounded-full opacity-15 blur-3xl animate-aurora-reverse"
+        className="pointer-events-none absolute -bottom-32 left-[4%] h-[360px] w-[360px] rounded-full opacity-25 blur-3xl animate-aurora-reverse"
         style={{
           background:
-            'radial-gradient(circle, rgba(21,132,110,0.28) 0%, rgba(233,207,159,0.22) 55%, transparent 75%)',
+            'radial-gradient(circle, rgba(47,212,189,0.28) 0%, rgba(233,207,159,0.18) 55%, transparent 75%)',
         }}
       />
 
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* LEFT COLUMN: Clean explanation on white */}
+          {/* LEFT COLUMN: Clean explanation on deep blue */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4A556D] mr-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#101B36]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E9CF9F] mr-2">
+                <Sparkles className="w-3.5 h-3.5 text-[#E9CF9F]" aria-hidden="true" />
                 Cookie constellation
               </span>
               {COOKIES.map((cookie, idx) => {
@@ -197,9 +197,9 @@ export const CookieConstellation: React.FC<CookieConstellationProps> = ({ compac
                     onMouseEnter={() => setActiveIdx(idx)}
                     className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all"
                     style={{
-                      backgroundColor: isSelected ? '#101B36' : '#F8FAFC',
-                      color: isSelected ? '#FFFFFF' : '#4A556D',
-                      border: `1px solid ${isSelected ? '#101B36' : 'rgba(16,27,54,0.15)'}`,
+                      backgroundColor: isSelected ? '#E9CF9F' : '#152854',
+                      color: isSelected ? '#101B36' : '#C5D3EE',
+                      border: `1px solid ${isSelected ? '#E9CF9F' : 'rgba(247,244,238,0.16)'}`,
                     }}
                   >
                     <CookieOrb color={cookie.color} size="xs" pulse={false} />
@@ -221,34 +221,34 @@ export const CookieConstellation: React.FC<CookieConstellationProps> = ({ compac
                 <div className="space-y-2">
                   <p
                     className="text-xs font-semibold uppercase tracking-[0.16em]"
-                    style={{ color: activeCookie.onLightText }}
+                    style={{ color: activeCookie.color }}
                   >
                     {activeCookie.job}
                   </p>
-                  <h2 className="text-4xl sm:text-6xl font-normal tracking-[-0.04em] leading-[1.03] text-[#101B36]">
+                  <h2 className="text-4xl sm:text-6xl font-normal tracking-[-0.04em] leading-[1.03] text-white">
                     {activeCookie.name}{' '}
-                    <span className="font-serif-italic" style={{ color: activeCookie.onLightText }}>
+                    <span className="font-serif-italic" style={{ color: activeCookie.color }}>
                       answers.
                     </span>
                   </h2>
                 </div>
 
-                <p className="text-lg sm:text-xl font-normal text-[#101B36] leading-relaxed">
+                <p className="text-lg sm:text-xl font-normal text-[#F7F4EE] leading-relaxed">
                   {activeCookie.oneLine}.{' '}
-                  <span className="text-[#4A556D]">{activeCookie.detailLine}</span>
+                  <span className="text-[#C5D3EE]">{activeCookie.detailLine}</span>
                 </p>
 
-                {/* Minimalist whisper conversation line on white */}
+                {/* Minimalist whisper conversation line */}
                 <div
                   className="border-l-2 pl-4 py-1 space-y-1.5"
                   style={{ borderColor: activeCookie.color }}
                 >
-                  <p className="text-xs text-[#4A556D]">
+                  <p className="text-xs text-[#C5D3EE]">
                     {activeCookie.conversation.customerName}: &ldquo;
                     {activeCookie.conversation.customerMessage}&rdquo;
                   </p>
-                  <p className="text-sm text-[#101B36]">
-                    <span className="font-semibold" style={{ color: activeCookie.onLightText }}>
+                  <p className="text-sm text-white">
+                    <span className="font-semibold" style={{ color: activeCookie.color }}>
                       {activeCookie.name}:
                     </span>{' '}
                     &ldquo;{activeCookie.conversation.assistantDraft}&rdquo;
@@ -260,15 +260,15 @@ export const CookieConstellation: React.FC<CookieConstellationProps> = ({ compac
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <Link
                 to={compact ? `/cookies#${activeCookie.id}` : '/book-demo'}
-                className="group inline-flex items-center gap-2 rounded-full bg-[#101B36] hover:bg-[#1A2A52] px-6 py-3 text-sm font-semibold text-white transition-all shadow-sm"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#E9CF9F] hover:bg-[#F2DFB9] px-6 py-3 text-sm font-semibold text-[#101B36] transition-all shadow-sm"
               >
                 {compact ? `See ${activeCookie.name} live` : 'Book a 30-min demo'}
-                <ArrowRight className="w-4 h-4 text-[#E9CF9F] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               {!compact && (
                 <a
                   href={`#${activeCookie.id}`}
-                  className="text-sm font-semibold text-[#101B36] hover:underline transition-colors"
+                  className="text-sm font-semibold text-[#E9CF9F] hover:underline transition-colors"
                 >
                   Jump to {activeCookie.name}&apos;s conversation ↓
                 </a>
@@ -276,7 +276,7 @@ export const CookieConstellation: React.FC<CookieConstellationProps> = ({ compac
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Constellation Network on White */}
+          {/* RIGHT COLUMN: Constellation Network on Deep Blue */}
           <div
             className="lg:col-span-6 relative mx-auto w-full max-w-[480px] aspect-square select-none"
             onMouseMove={(e) => {
@@ -315,7 +315,7 @@ export const CookieConstellation: React.FC<CookieConstellationProps> = ({ compac
                     y1={pA.yPct}
                     x2={pB.xPct}
                     y2={pB.yPct}
-                    stroke={touchesActive ? activeCookie.color : 'rgba(16,27,54,0.16)'}
+                    stroke={touchesActive ? activeCookie.color : 'rgba(247,244,238,0.22)'}
                     strokeWidth={touchesActive ? 0.6 : 0.3}
                     strokeDasharray="1.8 1.4"
                     animate={
@@ -340,14 +340,14 @@ export const CookieConstellation: React.FC<CookieConstellationProps> = ({ compac
               className="absolute left-1/2 top-[51%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center pointer-events-none"
             >
               <div
-                className="h-20 w-20 rounded-full flex flex-col items-center justify-center border bg-white transition-colors duration-300"
+                className="h-20 w-20 rounded-full flex flex-col items-center justify-center border bg-[#152854] transition-colors duration-300"
                 style={{
                   borderColor: `${activeCookie.color}99`,
-                  boxShadow: `0 10px 28px -8px ${activeCookie.color}66`,
+                  boxShadow: `0 10px 28px -8px ${activeCookie.color}88`,
                 }}
               >
                 <CookieOrb color={activeCookie.color} size="md" />
-                <span className="mt-1 text-[10px] font-semibold tracking-wider uppercase text-[#101B36]">
+                <span className="mt-1 text-[10px] font-semibold tracking-wider uppercase text-white">
                   {activeCookie.name}
                 </span>
               </div>
@@ -380,15 +380,15 @@ export const CookieConstellation: React.FC<CookieConstellationProps> = ({ compac
                     left: `${pos.xPct}%`,
                     top: `${pos.yPct}%`,
                     borderColor: isSelected ? cookie.color : `${cookie.color}75`,
-                    backgroundColor: '#FFFFFF',
+                    backgroundColor: '#152854',
                     boxShadow: isSelected
                       ? `0 8px 24px -6px ${cookie.color}99`
-                      : '0 8px 18px -10px rgba(16,27,54,0.2)',
+                      : '0 8px 18px -10px rgba(4,10,26,0.65)',
                   }}
                   className="absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 cursor-pointer transition-colors"
                 >
                   <CookieOrb color={cookie.color} size="sm" pulse={isSelected} />
-                  <span className="text-xs font-semibold text-[#101B36]">{cookie.name}</span>
+                  <span className="text-xs font-semibold text-white">{cookie.name}</span>
                 </motion.button>
               );
             })}

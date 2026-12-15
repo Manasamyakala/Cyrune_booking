@@ -12,43 +12,43 @@ export const TermsPage: React.FC = () => {
         path="/terms"
       />
 
-      <section className="bg-white text-[#101B36] py-12 sm:py-16 border-b border-[#101B36]/8">
+      <section className="abyss-section text-[#F7F4EE] py-12 sm:py-16 border-b border-[#F7F4EE]/10">
         <div className="mx-auto max-w-3xl px-5 sm:px-8 space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0D7A6B]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
             {BRAND.legalName}
           </p>
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#101B36]">Terms of Service</h1>
-          <p className="text-sm text-[#4A556D]">
+          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">Terms of Service</h1>
+          <p className="text-sm text-[#C5D3EE]">
             Basic terms for using the {BRAND.legalName} website.
           </p>
         </div>
       </section>
 
-      <section className="bg-white text-[#101B36] py-14 sm:py-16">
-        <div className="mx-auto max-w-3xl px-5 sm:px-8 space-y-8 text-base text-[#4A556D] leading-relaxed">
+      <section className="warm-canvas-section text-[#F7F4EE] py-14 sm:py-16">
+        <div className="mx-auto max-w-3xl px-5 sm:px-8 space-y-8 text-base text-[#C5D3EE] leading-relaxed">
           <div className="space-y-3">
-            <h2 className="text-xl font-semibold text-[#101B36]">1. Using this website</h2>
+            <h2 className="text-xl font-semibold text-white">1. Using this website</h2>
             <p>
               This website is operated by {BRAND.legalName} to explain how our AI assistants work and to let business owners book a demo or request a call back. You agree to submit accurate contact details and not misuse our forms or automated protection checks.
             </p>
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-xl font-semibold text-[#101B36]">2. Brand &amp; content</h2>
+            <h2 className="text-xl font-semibold text-white">2. Brand &amp; content</h2>
             <p>
               The {BRAND.name} name, logo, colours, Cookie names (Nila, Ori, Milo, Luma, and Tavi), and website copy belong to {BRAND.legalName} and may not be copied or reused without permission.
             </p>
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-xl font-semibold text-[#101B36]">3. Service agreements &amp; contact</h2>
+            <h2 className="text-xl font-semibold text-white">3. Service agreements &amp; contact</h2>
             <p>
               Active business deployments are covered by separate onboarding terms agreed with each business. For questions, email{' '}
-              <a href={`mailto:${BRAND.email}`} className="font-semibold text-[#101B36] underline">
+              <a href={`mailto:${BRAND.email}`} className="font-semibold text-[#E9CF9F] underline">
                 {BRAND.email}
               </a>{' '}
               or call{' '}
-              <a href={BRAND.phoneHref} className="font-semibold text-[#101B36] underline">
+              <a href={BRAND.phoneHref} className="font-semibold text-[#E9CF9F] underline">
                 {BRAND.phone}
               </a>
               .
