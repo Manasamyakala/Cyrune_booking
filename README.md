@@ -4,7 +4,7 @@ Official website for **Cyrune** — a team of five AI assistants (Cookies: Nila,
 
 ## Tech Stack
 
-- **Frontend:** React 19 + Tailwind CSS
+- **Frontend:** Typescript
 - **Backend API:** Node.js + Express
 - **Database:** Supabase 
 
