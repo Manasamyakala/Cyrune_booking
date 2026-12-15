@@ -24,16 +24,16 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#03050C] text-[#F7F4EE]">
+    <div className="min-h-screen flex flex-col bg-white text-[#101B36]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#E9CF9F] focus:text-[#101B36] focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#101B36] focus:text-white focus:font-semibold"
       >
         Skip to content
       </a>
 
-      {/* Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-[#F7F4EE]/10 bg-[#03050C]/90 backdrop-blur-md">
+      {/* Sticky Header (White) */}
+      <header className="sticky top-0 z-40 border-b border-[#101B36]/10 bg-white/95 backdrop-blur-md">
         {!prefersReducedMotion && (
           <motion.div
             aria-hidden="true"
@@ -41,14 +41,14 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
             style={{ scaleX }}
           />
         )}
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 h-18 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 h-18 flex items-center justify-between gap-4">
           <Link
             to="/"
             onClick={() => onLogoClick?.()}
             aria-label="Cyrune home"
             className="py-1.5 transition-transform hover:scale-[1.03]"
           >
-            <Logo variant="dark" size="md" />
+            <Logo variant="light" size="md" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -59,7 +59,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
                 to={link.to}
                 className={({ isActive }) =>
                   `text-sm font-medium transition-colors ${
-                    isActive ? 'text-[#E9CF9F]' : 'text-[#F7F4EE]/80 hover:text-[#F7F4EE]'
+                    isActive ? 'text-[#101B36] font-semibold' : 'text-[#4A556D] hover:text-[#101B36]'
                   }`
                 }
               >
@@ -72,10 +72,10 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
           <div className="hidden md:flex items-center">
             <Link
               to="/book-demo"
-              className="inline-flex items-center gap-2 rounded-full bg-[#E9CF9F] px-5 py-2.5 text-sm font-semibold text-[#101B36] hover:bg-[#F2DFB9] transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full bg-[#101B36] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1A2A52] transition-colors shadow-sm"
             >
               Book a demo
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-[#E9CF9F]" aria-hidden="true" />
             </Link>
           </div>
 
@@ -83,7 +83,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
           <div className="flex md:hidden items-center gap-2.5">
             <Link
               to="/book-demo"
-              className="inline-flex items-center rounded-full bg-[#E9CF9F] px-3.5 py-2 text-xs font-semibold text-[#101B36]"
+              className="inline-flex items-center rounded-full bg-[#101B36] px-3.5 py-2 text-xs font-semibold text-white"
             >
               Book a demo
             </Link>
@@ -92,7 +92,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="p-2 rounded-lg border border-[#F7F4EE]/15 text-[#F7F4EE] hover:bg-[#F7F4EE]/10"
+              className="p-2 rounded-lg border border-[#101B36]/15 text-[#101B36] hover:bg-[#101B36]/5"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -103,7 +103,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="md:hidden border-t border-[#F7F4EE]/10 bg-[#101B36] px-5 py-5 space-y-2"
+            className="md:hidden border-t border-[#101B36]/10 bg-white px-5 py-5 space-y-2"
           >
             {NAV_LINKS.map((link) => (
               <NavLink
@@ -112,8 +112,8 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
                 className={({ isActive }) =>
                   `block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#F7F4EE]/10 text-[#E9CF9F]'
-                      : 'text-[#F7F4EE]/85 hover:bg-[#F7F4EE]/5'
+                      ? 'bg-[#101B36]/8 text-[#101B36] font-semibold'
+                      : 'text-[#4A556D] hover:bg-[#101B36]/5'
                   }`
                 }
               >
@@ -123,10 +123,10 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
             <div className="pt-2">
               <Link
                 to="/book-demo"
-                className="flex items-center justify-center gap-2 w-full rounded-full bg-[#E9CF9F] px-5 py-3 text-sm font-semibold text-[#101B36]"
+                className="flex items-center justify-center gap-2 w-full rounded-full bg-[#101B36] px-5 py-3 text-sm font-semibold text-white"
               >
                 Book a demo
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-[#E9CF9F]" aria-hidden="true" />
               </Link>
             </div>
           </nav>
@@ -149,68 +149,68 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
       </main>
 
       {/* Sticky rolling Cookie bar: sticks to bottom while scrolling and docks right onto the footer */}
-      <div className="sticky bottom-0 z-30 overflow-hidden border-t border-b border-[#F7F4EE]/15 bg-[#03050C]/95 backdrop-blur-md py-2.5 select-none shadow-[0_-10px_30px_-15px_rgba(0,0,0,0.85)]">
-        <div className="animate-marquee items-center gap-8 text-xs font-medium text-[#F7F4EE]/85">
+      <div className="sticky bottom-0 z-30 overflow-hidden border-t border-b border-[#101B36]/12 bg-white/95 backdrop-blur-md py-2.5 select-none shadow-[0_-8px_24px_-16px_rgba(16,27,54,0.16)]">
+        <div className="animate-marquee items-center gap-8 text-xs font-medium text-[#101B36]">
           {[...COOKIES, ...COOKIES, ...COOKIES, ...COOKIES].map((c, idx) => (
             <Link
               key={`${c.id}-${idx}`}
               to={`/cookies#${c.id}`}
-              className="inline-flex items-center gap-2 whitespace-nowrap px-3 hover:text-[#E9CF9F] transition-colors"
+              className="inline-flex items-center gap-2 whitespace-nowrap px-3 hover:opacity-80 transition-opacity"
             >
               <CookieOrb color={c.color} size="xs" pulse={false} />
-              <strong className="text-[#F7F4EE]">{c.name}</strong>
-              <span className="text-[#F7F4EE]/60">· {c.job}</span>
+              <strong className="text-[#101B36]">{c.name}</strong>
+              <span className="text-[#4A556D]">· {c.job}</span>
             </Link>
           ))}
         </div>
       </div>
 
-      {/* Consistent Footer across all pages */}
-      <footer className="bg-[#020409] text-[#F7F4EE]">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12">
+      {/* Consistent Footer across all pages (White) */}
+      <footer className="bg-white text-[#101B36]">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
             <div className="md:col-span-5 space-y-3">
               <Link to="/" aria-label="Cyrune home">
-                <Logo variant="dark" size="sm" />
+                <Logo variant="light" size="sm" />
               </Link>
-              <p className="text-sm text-[#F7F4EE]/70 leading-relaxed max-w-sm">
+              <p className="text-sm text-[#4A556D] leading-relaxed max-w-sm">
                 Five AI assistants that reply in a minute, book appointments, and keep you in control from your phone.
               </p>
             </div>
 
             <div className="md:col-span-4 space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#101B36]">
                 Navigation
               </p>
-              <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#F7F4EE]/80">
-                <Link to="/" className="hover:text-[#F7F4EE] transition-colors">
+              <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#4A556D]">
+                <Link to="/" className="hover:text-[#101B36] transition-colors">
                   Home
                 </Link>
                 {NAV_LINKS.map((link) => (
-                  <Link key={link.to} to={link.to} className="hover:text-[#F7F4EE] transition-colors">
+                  <Link key={link.to} to={link.to} className="hover:text-[#101B36] transition-colors">
                     {link.label}
                   </Link>
                 ))}
-                <Link to="/book-demo" className="hover:text-[#E9CF9F] text-[#E9CF9F] font-medium transition-colors">
+                <Link to="/book-demo" className="hover:text-[#101B36] text-[#101B36] font-semibold transition-colors">
                   Book a demo
                 </Link>
               </nav>
             </div>
 
             <div className="md:col-span-3 space-y-3 text-sm">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#101B36]">
                 Contact
               </p>
               <div className="space-y-2">
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="block text-[#F7F4EE]/85 hover:text-[#E9CF9F] transition-colors break-all"
+                  className="block text-[#4A556D] hover:text-[#101B36] transition-colors break-all"
                 >
                   {BRAND.email}
                 </a>
                 <a
                   href={BRAND.phoneHref}
-                  className="block text-[#F7F4EE]/85 hover:text-[#E9CF9F] transition-colors font-medium"
+                  className="block text-[#101B36] hover:underline transition-colors font-semibold"
                 >
                   {BRAND.phone}
                 </a>
@@ -218,25 +218,25 @@ export const Layout: React.FC<LayoutProps> = ({ children, onLogoClick }) => {
             </div>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-[#F7F4EE]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#F7F4EE]/65">
+          <div className="mt-10 pt-6 border-t border-[#101B36]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#4A556D]">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>
                 © {Math.max(2026, new Date().getFullYear())} {BRAND.legalName}. All rights reserved.
               </span>
               <span aria-hidden="true">·</span>
-              <Link to="/privacy" className="hover:text-[#F7F4EE] transition-colors">
+              <Link to="/privacy" className="hover:text-[#101B36] transition-colors">
                 Privacy Policy
               </Link>
               <span aria-hidden="true">·</span>
-              <Link to="/terms" className="hover:text-[#F7F4EE] transition-colors">
+              <Link to="/terms" className="hover:text-[#101B36] transition-colors">
                 Terms of Service
               </Link>
               <span aria-hidden="true">·</span>
-              <Link to="/book-demo" className="hover:text-[#F7F4EE] transition-colors">
+              <Link to="/book-demo" className="hover:text-[#101B36] transition-colors">
                 Contact
               </Link>
             </div>
-            <p className="text-[#F7F4EE]/55">Replies in about a minute. Owner always in control.</p>
+            <p className="text-[#4A556D]/80">Replies in about a minute. Owner always in control.</p>
           </div>
         </div>
       </footer>

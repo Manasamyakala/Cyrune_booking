@@ -9,6 +9,7 @@ import { CookieOrb } from '../components/CookieOrb';
 import { CookieConstellation } from '../components/CookieConstellation';
 import { AnimatedFlow } from '../components/AnimatedFlow';
 import { ControlMockup } from '../components/ControlMockup';
+import { PageFlowBand } from '../components/PageFlowBand';
 import { BRAND, COOKIES, INDUSTRIES } from '../data/cyruneData';
 
 export const HomePage: React.FC = () => {
@@ -21,15 +22,15 @@ export const HomePage: React.FC = () => {
         includeOrgSchema
       />
 
-      {/* 1. HERO (Dark Navy Abyss) */}
-      <section className="relative overflow-hidden abyss-section text-[#F7F4EE] pt-10 pb-14 sm:pt-14 sm:pb-20">
-        <AmbientBackdrop variant="dark" />
+      {/* 1. HERO (Pure White) */}
+      <section className="relative overflow-hidden bg-white text-[#101B36] pt-10 pb-14 sm:pt-14 sm:pb-20">
+        <AmbientBackdrop variant="light" />
 
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
               <Reveal>
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#F7F4EE]/15 bg-[#172548]/80 px-4 py-1.5 text-xs font-medium text-[#E9CF9F]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#101B36]/14 bg-[#F8FAFC] px-4 py-1.5 text-xs font-semibold text-[#101B36]">
                   <span className="flex items-center gap-1.5" aria-hidden="true">
                     {COOKIES.map((c) => (
                       <span
@@ -44,13 +45,13 @@ export const HomePage: React.FC = () => {
               </Reveal>
 
               <Reveal delay={0.05}>
-                <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-semibold tracking-[-0.03em] leading-[1.06] text-balance">
-                  Never miss <span className="font-serif-italic text-[#E9CF9F]">another</span> customer.
+                <h1 className="text-4xl sm:text-5xl lg:text-[68px] font-semibold tracking-[-0.03em] leading-[1.05] text-balance text-[#101B36]">
+                  Never miss <span className="font-serif-italic text-[#0D7A6B]">another</span> customer.
                 </h1>
               </Reveal>
 
               <Reveal delay={0.1}>
-                <p className="text-lg sm:text-xl text-[#F7F4EE]/80 leading-relaxed max-w-xl">
+                <p className="text-lg sm:text-xl text-[#4A556D] leading-relaxed max-w-2xl">
                   Five AI assistants reply to every enquiry within about a minute, book appointments and follow up—while you stay in control from your phone.
                 </p>
               </Reveal>
@@ -59,17 +60,36 @@ export const HomePage: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
                   <Link
                     to="/book-demo"
-                    className="group cta-shimmer inline-flex items-center justify-center gap-2 rounded-full bg-[#E9CF9F] px-7 py-3.5 text-base font-semibold text-[#101B36] hover:bg-[#F2DFB9] transition-all hover:-translate-y-0.5 shadow-sm"
+                    className="group cta-shimmer inline-flex items-center justify-center gap-2 rounded-full bg-[#101B36] px-7 py-3.5 text-base font-semibold text-white hover:bg-[#1A2A52] transition-all hover:-translate-y-0.5 shadow-sm"
                   >
                     Book a demo
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 text-[#E9CF9F] transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                   <Link
                     to="/how-it-works"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F7F4EE]/20 bg-[#172548]/40 px-6 py-3.5 text-base font-medium text-[#F7F4EE] hover:bg-[#F7F4EE]/10 hover:border-[#F7F4EE]/35 transition-all"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#101B36]/20 bg-white px-6 py-3.5 text-base font-semibold text-[#101B36] hover:bg-[#F8FAFC] hover:border-[#101B36]/40 transition-all"
                   >
                     See how it works
                   </Link>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.2}>
+                <div className="pt-2 flex flex-wrap items-center gap-2.5">
+                  {COOKIES.map((cookie) => (
+                    <Link
+                      key={cookie.id}
+                      to={`/cookies#${cookie.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border bg-white px-3 py-1 text-xs font-medium text-[#101B36] transition-transform hover:-translate-y-0.5 shadow-xs"
+                      style={{
+                        borderColor: `${cookie.color}66`,
+                      }}
+                    >
+                      <CookieOrb color={cookie.color} size="xs" pulse={false} />
+                      <span className="font-semibold text-[#101B36]">{cookie.name}</span>
+                      <span className="text-[#4A556D]">· {cookie.job}</span>
+                    </Link>
+                  ))}
                 </div>
               </Reveal>
             </div>
@@ -85,40 +105,40 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. THE PROBLEM (Black Velvet) */}
-      <section className="relative overflow-hidden warm-canvas-section text-[#F7F4EE] py-14 sm:py-18">
+      {/* 2. THE PROBLEM (Light Cream / White) */}
+      <section className="relative overflow-hidden warm-canvas-section text-[#101B36] py-14 sm:py-18">
         <AmbientBackdrop variant="light" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
               <Reveal>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
                   Why fast replies matter
                 </p>
               </Reveal>
               <Reveal delay={0.05}>
-                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-balance text-white">
-                  Customers buy from whoever <span className="font-serif-italic text-[#E9CF9F]">replies first.</span>
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-balance">
+                  Customers buy from whoever <span className="font-serif-italic">replies first.</span>
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
-                <p className="text-lg text-[#BDBDBD] leading-relaxed max-w-xl">
+                <p className="text-lg text-[#4A556D] leading-relaxed max-w-xl">
                   When you are with a patient, on a site visit, or closed for the night, messages wait. By morning, that customer has already booked somewhere else.
                 </p>
               </Reveal>
               <Reveal delay={0.14}>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                  <div className="rounded-2xl bg-[#0B1020]/90 border border-[#F7F4EE]/12 p-4 space-y-1">
-                    <p className="text-xs font-semibold text-[#2FD4BD]">About 1 minute</p>
-                    <p className="text-xs text-[#BDBDBD] leading-relaxed">Warm replies go out day and night without delay.</p>
+                  <div className="rounded-2xl bg-white/85 border border-[#101B36]/10 p-4 space-y-1">
+                    <p className="text-xs font-semibold text-[#0D7A6B]">About 1 minute</p>
+                    <p className="text-xs text-[#4A556D] leading-relaxed">Warm replies go out day and night without delay.</p>
                   </div>
-                  <div className="rounded-2xl bg-[#0B1020]/90 border border-[#F7F4EE]/12 p-4 space-y-1">
-                    <p className="text-xs font-semibold text-[#2FD4BD]">Zero guesswork</p>
-                    <p className="text-xs text-[#BDBDBD] leading-relaxed">Important replies wait for your one-tap Telegram approval.</p>
+                  <div className="rounded-2xl bg-white/85 border border-[#101B36]/10 p-4 space-y-1">
+                    <p className="text-xs font-semibold text-[#0D7A6B]">Zero guesswork</p>
+                    <p className="text-xs text-[#4A556D] leading-relaxed">Important replies wait for your one-tap Telegram approval.</p>
                   </div>
-                  <div className="rounded-2xl bg-[#0B1020]/90 border border-[#F7F4EE]/12 p-4 space-y-1">
-                    <p className="text-xs font-semibold text-[#2FD4BD]">Every channel</p>
-                    <p className="text-xs text-[#BDBDBD] leading-relaxed">Bookings, follow-ups, and reminders stay in one calm flow.</p>
+                  <div className="rounded-2xl bg-white/85 border border-[#101B36]/10 p-4 space-y-1">
+                    <p className="text-xs font-semibold text-[#0D7A6B]">Every channel</p>
+                    <p className="text-xs text-[#4A556D] leading-relaxed">Bookings, follow-ups, and reminders stay in one calm flow.</p>
                   </div>
                 </div>
               </Reveal>
@@ -127,10 +147,10 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-5">
               <Reveal delay={0.12}>
                 <div className="light-card rounded-3xl p-8 space-y-4">
-                  <p className="text-lg text-[#F7F4EE] font-medium leading-relaxed">
+                  <p className="text-lg text-[#101B36] font-medium leading-relaxed">
                     {BRAND.hbrStat.text}
                   </p>
-                  <p className="text-xs font-medium text-[#E9CF9F]/85">
+                  <p className="text-xs font-medium text-[#4A556D]/85">
                     Harvard Business Review (2011)
                   </p>
                 </div>
@@ -140,23 +160,23 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. MEET THE COOKIES (Dark Navy Abyss) */}
-      <section className="relative overflow-hidden abyss-section text-[#F7F4EE] py-14 sm:py-18">
-        <AmbientBackdrop variant="dark" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8 space-y-9">
+      {/* 3. MEET THE COOKIES (Pure White) */}
+      <section className="relative overflow-hidden bg-white text-[#101B36] border-t border-[#101B36]/10 py-14 sm:py-18">
+        <AmbientBackdrop variant="light" />
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-9">
           <div className="max-w-2xl space-y-4">
             <Reveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
                 Meet the Cookies
               </p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-balance">
-                Five focused assistants, <span className="font-serif-italic text-[#E9CF9F]">one calm team.</span>
+              <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-balance text-[#101B36]">
+                Five focused assistants, <span className="font-serif-italic text-[#0D7A6B]">one calm team.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="text-base sm:text-lg text-[#F7F4EE]/75 leading-relaxed">
+              <p className="text-base sm:text-lg text-[#4A556D] leading-relaxed">
                 Each Cookie handles one clear job for your business—from the first reply to daily owner summaries.
               </p>
             </Reveal>
@@ -168,60 +188,60 @@ export const HomePage: React.FC = () => {
                 <TactileMotion className="h-full">
                   <Link
                     to={`/cookies#${cookie.id}`}
-                    className="group relative overflow-hidden navy-card flex flex-col justify-between h-full rounded-2xl p-6 transition-all duration-300"
-                  style={{
-                    borderColor: `${cookie.color}42`,
-                    boxShadow: `0 18px 40px -24px ${cookie.color}66`,
-                  }}
-                >
-                  {/* Signature Cookie top strip & ambient radial glow */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-1"
-                    style={{ background: `linear-gradient(90deg, ${cookie.color}, ${cookie.color}40)` }}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full opacity-20 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
-                    style={{ backgroundColor: cookie.color }}
-                  />
-
-                  <div className="relative space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border"
-                        style={{
-                          backgroundColor: cookie.onDarkTint,
-                          borderColor: `${cookie.color}45`,
-                        }}
-                      >
-                        <CookieOrb color={cookie.color} size="md" />
-                      </span>
-                      <span
-                        className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold border"
-                        style={{
-                          backgroundColor: cookie.onDarkTint,
-                          borderColor: `${cookie.color}40`,
-                          color: cookie.color,
-                        }}
-                      >
-                        {cookie.job}
-                      </span>
-                    </div>
-                    <h3 className="text-2xl font-semibold tracking-tight text-[#F7F4EE]">
-                      {cookie.name}
-                    </h3>
-                    <p className="text-sm text-[#F7F4EE]/78 leading-relaxed">{cookie.oneLine}</p>
-                  </div>
-
-                  <span
-                    className="relative mt-6 inline-flex items-center gap-1.5 text-xs font-semibold transition-transform group-hover:translate-x-1"
-                    style={{ color: cookie.color }}
+                    className="group relative overflow-hidden light-card flex flex-col justify-between h-full rounded-2xl p-6 transition-all duration-300"
+                    style={{
+                      borderColor: `${cookie.color}55`,
+                      boxShadow: `0 18px 40px -24px ${cookie.color}55`,
+                    }}
                   >
-                    See {cookie.name} in action
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </span>
-                </Link>
+                    {/* Signature Cookie top strip & ambient radial glow */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-1"
+                      style={{ background: `linear-gradient(90deg, ${cookie.color}, ${cookie.color}40)` }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full opacity-15 blur-2xl transition-opacity duration-300 group-hover:opacity-30"
+                      style={{ backgroundColor: cookie.color }}
+                    />
+
+                    <div className="relative space-y-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border"
+                          style={{
+                            backgroundColor: `${cookie.color}1C`,
+                            borderColor: `${cookie.color}45`,
+                          }}
+                        >
+                          <CookieOrb color={cookie.color} size="md" />
+                        </span>
+                        <span
+                          className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold border"
+                          style={{
+                            backgroundColor: `${cookie.color}18`,
+                            borderColor: `${cookie.color}40`,
+                            color: cookie.onLightText,
+                          }}
+                        >
+                          {cookie.job}
+                        </span>
+                      </div>
+                      <h3 className="text-2xl font-semibold tracking-tight text-[#101B36]">
+                        {cookie.name}
+                      </h3>
+                      <p className="text-sm text-[#4A556D] leading-relaxed">{cookie.oneLine}</p>
+                    </div>
+
+                    <span
+                      className="relative mt-6 inline-flex items-center gap-1.5 text-xs font-semibold transition-transform group-hover:translate-x-1"
+                      style={{ color: cookie.onLightText }}
+                    >
+                      See {cookie.name} in action
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                  </Link>
                 </TactileMotion>
               </Reveal>
             ))}
@@ -232,27 +252,27 @@ export const HomePage: React.FC = () => {
       {/* Interactive Constellation Explanation Band (Dala-inspired) */}
       <CookieConstellation compact />
 
-      {/* 4. HOW IT WORKS (Black Velvet) */}
-      <section className="relative overflow-hidden warm-canvas-section text-[#F7F4EE] py-14 sm:py-18">
+      {/* 4. HOW IT WORKS (Light Cream / White) */}
+      <section className="relative overflow-hidden warm-canvas-section text-[#101B36] py-14 sm:py-18">
         <AmbientBackdrop variant="light" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8 space-y-9">
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-9">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-4">
               <Reveal>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
                   How it works
                 </p>
               </Reveal>
               <Reveal delay={0.05}>
-                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-balance text-white">
-                  Message in, <span className="font-serif-italic text-[#E9CF9F]">one tap</span> out.
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-balance">
+                  Message in, <span className="font-serif-italic">one tap</span> out.
                 </h2>
               </Reveal>
             </div>
             <Reveal delay={0.1}>
               <Link
                 to="/how-it-works"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#E9CF9F] hover:text-[#F2DFB9]"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#101B36] hover:text-[#4A556D]"
               >
                 Explore the full message journey
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -261,48 +281,48 @@ export const HomePage: React.FC = () => {
           </div>
 
           <Reveal delay={0.1}>
-            <AnimatedFlow theme="dark" />
+            <AnimatedFlow theme="light" />
           </Reveal>
         </div>
       </section>
 
-      {/* 5. OWNER STAYS IN CONTROL (Dark Navy Abyss) */}
-      <section className="relative overflow-hidden abyss-section text-[#F7F4EE] py-14 sm:py-18">
-        <AmbientBackdrop variant="dark" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+      {/* 5. OWNER STAYS IN CONTROL (Pure White) */}
+      <section className="relative overflow-hidden bg-white text-[#101B36] border-t border-[#101B36]/10 py-14 sm:py-18">
+        <AmbientBackdrop variant="light" />
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
               <Reveal>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
                   Owner stays in control
                 </p>
               </Reveal>
               <Reveal delay={0.05}>
-                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-balance">
-                  Nothing risky leaves without <span className="font-serif-italic text-[#E9CF9F]">your tap.</span>
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-balance text-[#101B36]">
+                  Nothing risky leaves without <span className="font-serif-italic text-[#0D7A6B]">your tap.</span>
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
-                <p className="text-base sm:text-lg text-[#F7F4EE]/75 leading-relaxed">
+                <p className="text-base sm:text-lg text-[#4A556D] leading-relaxed">
                   Your Cookies do the heavy lifting, and you hold the final say right from Telegram on your phone.
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
-                <ul className="space-y-3 pt-2 text-sm sm:text-base text-[#F7F4EE]/90">
+                <ul className="space-y-3 pt-2 text-sm sm:text-base text-[#101B36]">
                   <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#2FD4BD] shrink-0 mt-0.5" aria-hidden="true" />
+                    <CheckCircle2 className="w-5 h-5 text-[#0D7A6B] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>
                       <strong className="font-semibold">Approve</strong> — send the drafted reply in one tap.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#E9CF9F] shrink-0 mt-0.5" aria-hidden="true" />
+                    <CheckCircle2 className="w-5 h-5 text-[#85601E] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>
                       <strong className="font-semibold">Edit</strong> — adjust a detail or price before it goes out.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#9D90F2] shrink-0 mt-0.5" aria-hidden="true" />
+                    <CheckCircle2 className="w-5 h-5 text-[#4F42A3] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>
                       <strong className="font-semibold">Take over</strong> — step into the chat yourself anytime.
                     </span>
@@ -320,27 +340,27 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. INDUSTRIES (Black Velvet) */}
-      <section className="relative overflow-hidden warm-canvas-section text-[#F7F4EE] py-14 sm:py-18">
+      {/* 6. INDUSTRIES (Light Cream / White) */}
+      <section className="relative overflow-hidden warm-canvas-section text-[#101B36] py-14 sm:py-18">
         <AmbientBackdrop variant="light" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8 space-y-8">
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-4">
               <Reveal>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
                   Industries
                 </p>
               </Reveal>
               <Reveal delay={0.05}>
-                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-balance text-white">
-                  Built for <span className="font-serif-italic text-[#E9CF9F]">growing</span> local businesses.
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-balance">
+                  Built for <span className="font-serif-italic">growing</span> local businesses.
                 </h2>
               </Reveal>
             </div>
             <Reveal delay={0.1}>
               <Link
                 to="/industries"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#E9CF9F] hover:text-[#F2DFB9]"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#101B36] hover:text-[#4A556D]"
               >
                 See examples by industry
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -357,10 +377,10 @@ export const HomePage: React.FC = () => {
                     <div className="light-card rounded-2xl p-6 h-full flex flex-col justify-between space-y-4">
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-lg font-semibold text-[#F7F4EE]">{industry.name}</h3>
+                          <h3 className="text-lg font-semibold text-[#101B36]">{industry.name}</h3>
                           <CookieOrb color={cookie.color} size="xs" pulse={false} />
                         </div>
-                        <p className="text-sm text-[#BDBDBD] leading-relaxed">{industry.example}</p>
+                        <p className="text-sm text-[#4A556D] leading-relaxed">{industry.example}</p>
                       </div>
                     </div>
                   </TactileMotion>
@@ -371,15 +391,15 @@ export const HomePage: React.FC = () => {
               <TactileMotion className="h-full">
                 <Link
                   to="/book-demo"
-                  className="rounded-2xl border border-dashed border-[#E9CF9F]/35 bg-[#080D1C]/80 p-6 h-full flex flex-col justify-between hover:border-[#E9CF9F]/70 transition-colors"
+                  className="rounded-2xl border border-dashed border-[#101B36]/25 bg-white/70 p-6 h-full flex flex-col justify-between hover:border-[#101B36]/55 transition-colors"
                 >
                   <div className="space-y-2">
-                    <h3 className="text-lg font-semibold text-[#F7F4EE]">Your business too</h3>
-                    <p className="text-sm text-[#BDBDBD]">
+                    <h3 className="text-lg font-semibold text-[#101B36]">Your business too</h3>
+                    <p className="text-sm text-[#4A556D]">
                       If customers message you before buying, Cyrune fits right in.
                     </p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#E9CF9F]">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#101B36]">
                     Book a demo
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </span>
@@ -390,31 +410,31 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 7. FOUNDING CUSTOMERS (Dark Navy Abyss) */}
-      <section className="relative overflow-hidden bg-[#03050C] text-[#F7F4EE] py-14 sm:py-18">
-        <AmbientBackdrop variant="dark" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+      {/* 7. FOUNDING CUSTOMERS (Pure White) */}
+      <section className="relative overflow-hidden bg-white text-[#101B36] border-t border-[#101B36]/10 py-14 sm:py-18">
+        <AmbientBackdrop variant="light" />
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <Reveal>
-            <div className="rounded-3xl border border-[#F7F4EE]/12 bg-[#080D1C] p-8 sm:p-11 lg:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.75)]">
+            <div className="rounded-3xl border border-[#101B36]/14 bg-[#F8FAFC] p-8 sm:p-11 lg:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8 shadow-[0_18px_50px_-24px_rgba(16,27,54,0.16)]">
               <div className="space-y-5 max-w-2xl">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#E9CF9F]/15 px-4 py-1.5 text-xs font-semibold text-[#E9CF9F]">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#101B36] px-4 py-1.5 text-xs font-semibold text-[#E9CF9F]">
                   <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                   Founding customers
                 </span>
-                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1]">
-                  Free setup for our <span className="font-serif-italic text-[#E9CF9F]">first businesses.</span>
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1] text-[#101B36]">
+                  Free setup for our <span className="font-serif-italic text-[#0D7A6B]">first businesses.</span>
                 </h2>
-                <p className="text-base sm:text-lg text-[#F7F4EE]/80 leading-relaxed">
+                <p className="text-base sm:text-lg text-[#4A556D] leading-relaxed">
                   Our team configures your Cookies, connects your calendar, and walks you through your first week—at zero setup cost for founding customers.
                 </p>
               </div>
               <div className="shrink-0">
                 <Link
                   to="/pricing"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#E9CF9F]/60 bg-[#03050C]/70 px-7 py-4 text-base font-semibold text-[#E9CF9F] hover:bg-[#E9CF9F] hover:text-[#101B36] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#101B36] px-7 py-4 text-base font-semibold text-white hover:bg-[#1A2A52] transition-colors"
                 >
                   See how plans work
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-[#E9CF9F]" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -422,17 +442,19 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 8. FINAL CALL TO ACTION (Black Velvet) */}
-      <section className="relative overflow-hidden warm-canvas-section text-[#F7F4EE] py-14 sm:py-18">
+      <PageFlowBand currentPath="/" showMessageFlow={false} />
+
+      {/* 8. FINAL CALL TO ACTION (White) */}
+      <section className="relative overflow-hidden bg-white text-[#101B36] border-t border-[#101B36]/10 py-14 sm:py-18">
         <AmbientBackdrop variant="light" />
         <div className="relative mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-6">
           <Reveal>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.12] text-balance text-white">
-              Every missed message is a customer who buys <span className="font-serif-italic text-[#E9CF9F]">somewhere else.</span>
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.12] text-balance">
+              Every missed message is a customer who buys <span className="font-serif-italic">somewhere else.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.08}>
-            <p className="text-base sm:text-lg text-[#BDBDBD] max-w-xl mx-auto">
+            <p className="text-base sm:text-lg text-[#4A556D] max-w-xl mx-auto">
               Book a 30-minute demo with our team and see your five Cookies answer live enquiries in about a minute.
             </p>
           </Reveal>
@@ -440,10 +462,10 @@ export const HomePage: React.FC = () => {
             <div className="pt-2">
               <Link
                 to="/book-demo"
-                className="cta-shimmer inline-flex items-center gap-2 rounded-full bg-[#E9CF9F] px-8 py-4 text-base font-semibold text-[#101B36] hover:bg-[#F2DFB9] transition-colors shadow-sm"
+                className="cta-shimmer inline-flex items-center gap-2 rounded-full bg-[#101B36] px-8 py-4 text-base font-semibold text-[#F7F4EE] hover:bg-[#1A2A52] transition-colors shadow-sm"
               >
                 Book a demo
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-[#E9CF9F]" aria-hidden="true" />
               </Link>
             </div>
           </Reveal>

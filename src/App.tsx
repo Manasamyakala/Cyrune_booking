@@ -2,7 +2,6 @@ import React, { useState, useCallback } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Layout } from './components/Layout';
-import { MagicWandCursor } from './components/MagicWandCursor';
 import { LogoIntroOverlay } from './components/LogoIntroOverlay';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
@@ -22,7 +21,6 @@ export const App: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <MagicWandCursor />
       <LogoIntroOverlay visible={introVisible} onComplete={closeIntro} />
       <BrowserRouter>
         <Layout onLogoClick={replayIntro}>

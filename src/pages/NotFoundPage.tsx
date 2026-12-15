@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { CookieOrb } from '../components/CookieOrb';
+import { PageFlowBand } from '../components/PageFlowBand';
 
 export const NotFoundPage: React.FC = () => {
   return (
@@ -13,7 +14,7 @@ export const NotFoundPage: React.FC = () => {
         path="/404"
       />
 
-      <section className="abyss-section text-[#F7F4EE] py-24 sm:py-32">
+      <section className="bg-white text-[#101B36] py-20 sm:py-28">
         <div className="mx-auto max-w-2xl px-5 sm:px-8 text-center space-y-6">
           <div className="flex items-center justify-center gap-3">
             <CookieOrb color="#2FD4BD" size="xs" />
@@ -22,25 +23,25 @@ export const NotFoundPage: React.FC = () => {
             <CookieOrb color="#E59BE6" size="xs" />
             <CookieOrb color="#9D90F2" size="xs" />
           </div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E9CF9F]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0D7A6B]">
             404 — Page not found
           </p>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight">
-            We couldn&apos;t find that <span className="font-serif-italic text-[#E9CF9F]">page.</span>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#101B36]">
+            We couldn&apos;t find that <span className="font-serif-italic text-[#0D7A6B]">page.</span>
           </h1>
-          <p className="text-base text-[#F7F4EE]/75">
+          <p className="text-base text-[#4A556D]">
             The link may have moved, or you can head straight back home or book a demo with our team.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 rounded-full bg-[#E9CF9F] px-7 py-3.5 text-sm font-semibold text-[#101B36] hover:bg-[#F2DFB9] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-[#101B36] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#1A2A52] transition-colors"
             >
               Back to home
             </Link>
             <Link
               to="/book-demo"
-              className="inline-flex items-center gap-2 rounded-full border border-[#F7F4EE]/20 px-6 py-3.5 text-sm font-medium text-[#F7F4EE] hover:bg-[#F7F4EE]/10 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-[#101B36]/20 px-6 py-3.5 text-sm font-medium text-[#101B36] hover:bg-[#F8FAFC] transition-colors"
             >
               Book a demo
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -48,6 +49,8 @@ export const NotFoundPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <PageFlowBand currentPath="/404" />
     </>
   );
 };

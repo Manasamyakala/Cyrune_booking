@@ -11,7 +11,7 @@ export const PhoneMockup: React.FC = () => {
   const [status, setStatus] = useState<'pending' | 'approved' | 'edited' | 'taken'>('approved');
 
   return (
-    <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[360px]">
+    <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[400px]">
       {/* Ambient subtle Nila glow behind phone */}
       <div
         aria-hidden="true"

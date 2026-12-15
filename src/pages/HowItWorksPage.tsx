@@ -7,6 +7,7 @@ import { AmbientBackdrop } from '../components/AmbientBackdrop';
 import { AnimatedFlow } from '../components/AnimatedFlow';
 import { ControlMockup } from '../components/ControlMockup';
 import { CookieOrb } from '../components/CookieOrb';
+import { PageFlowBand } from '../components/PageFlowBand';
 import { COOKIES, HOW_IT_WORKS_FAQ } from '../data/cyruneData';
 
 function renderHighlightedFaqAnswer(answer: string): React.ReactNode {
@@ -20,8 +21,8 @@ function renderHighlightedFaqAnswer(answer: string): React.ReactNode {
         to={`/cookies#${cookie.id}`}
         className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 mx-0.5 text-xs font-semibold align-baseline transition-transform hover:scale-105"
         style={{
-          backgroundColor: cookie.onDarkTint,
-          color: cookie.color,
+          backgroundColor: `${cookie.color}22`,
+          color: cookie.onLightText,
           border: `1px solid ${cookie.color}55`,
         }}
       >
@@ -43,76 +44,76 @@ export const HowItWorksPage: React.FC = () => {
         path="/how-it-works"
       />
 
-      {/* Hero (Dark) */}
-      <section className="relative overflow-hidden abyss-section text-[#F7F4EE] py-12 sm:py-16">
-        <AmbientBackdrop variant="dark" />
+      {/* Hero (Pure White) */}
+      <section className="relative overflow-hidden bg-white text-[#101B36] py-12 sm:py-16">
+        <AmbientBackdrop variant="light" />
         <div className="relative mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-4">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
               How it works
             </p>
           </Reveal>
           <Reveal delay={0.05}>
             <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[1.08] text-balance">
-              Simple for you, <span className="font-serif-italic text-[#E9CF9F]">instant</span> for your customers.
+              Simple for you, <span className="font-serif-italic text-[#0D7A6B]">instant</span> for your customers.
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="text-lg text-[#F7F4EE]/80 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg text-[#4A556D] max-w-2xl mx-auto leading-relaxed">
               Every customer enquiry follows one calm, predictable path—so replies go out in about a minute without you losing control.
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* Full Message Journey (Black Velvet) */}
-      <section className="relative overflow-hidden warm-canvas-section text-[#F7F4EE] py-14 sm:py-18">
+      {/* Full Message Journey (White) */}
+      <section className="relative overflow-hidden bg-white text-[#101B36] border-t border-[#101B36]/10 py-14 sm:py-18">
         <AmbientBackdrop variant="light" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8 space-y-8">
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-8">
           <div className="max-w-2xl space-y-2.5">
             <Reveal>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-                The full message <span className="font-serif-italic text-[#E9CF9F]">journey</span>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
+                The full message <span className="font-serif-italic text-[#0D7A6B]">journey</span>
               </h2>
             </Reveal>
             <Reveal delay={0.05}>
-              <p className="text-base text-[#BDBDBD] leading-relaxed">
+              <p className="text-base text-[#4A556D] leading-relaxed">
                 Click any step below to see how an enquiry moves from your customer&apos;s phone to a confirmed booking.
               </p>
             </Reveal>
           </div>
-          <AnimatedFlow theme="dark" />
+          <AnimatedFlow theme="light" />
         </div>
       </section>
 
-      {/* Approval Loop (Dark) */}
-      <section className="relative overflow-hidden abyss-section text-[#F7F4EE] py-14 sm:py-18">
-        <AmbientBackdrop variant="dark" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+      {/* Approval Loop (White) */}
+      <section className="relative overflow-hidden bg-white text-[#101B36] border-t border-[#101B36]/10 py-14 sm:py-18">
+        <AmbientBackdrop variant="light" />
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-4">
               <Reveal>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
                   The approval loop
                 </p>
               </Reveal>
               <Reveal delay={0.05}>
                 <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.1]">
-                  You stay in charge <span className="font-serif-italic text-[#E9CF9F]">on Telegram.</span>
+                  You stay in charge <span className="font-serif-italic text-[#0D7A6B]">on Telegram.</span>
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
-                <p className="text-base sm:text-lg text-[#F7F4EE]/75 leading-relaxed">
+                <p className="text-base sm:text-lg text-[#4A556D] leading-relaxed">
                   Before anything important or sensitive goes out, your Cookie sends you the draft on Telegram. Tap Approve to send, Edit to tweak, or Take over to reply directly.
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
                 <Link
                   to="/book-demo"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#E9CF9F] px-7 py-3.5 text-sm font-semibold text-[#101B36] hover:bg-[#F2DFB9] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#101B36] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#1A2A52] transition-colors"
                 >
                   Book a demo
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-[#E9CF9F]" aria-hidden="true" />
                 </Link>
               </Reveal>
             </div>
@@ -127,36 +128,36 @@ export const HowItWorksPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Short FAQ (Black Velvet) */}
-      <section className="relative overflow-hidden warm-canvas-section text-[#F7F4EE] py-14 sm:py-18">
+      {/* Short FAQ (White) */}
+      <section className="relative overflow-hidden bg-white text-[#101B36] border-t border-[#101B36]/10 py-14 sm:py-18">
         <AmbientBackdrop variant="light" />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-4 space-y-5">
               <div className="space-y-2.5">
                 <Reveal>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E9CF9F]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A556D]">
                     FAQ
                   </p>
                 </Reveal>
                 <Reveal delay={0.05}>
-                  <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-                    Common <span className="font-serif-italic text-[#E9CF9F]">questions</span>
+                  <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
+                    Common <span className="font-serif-italic">questions</span>
                   </h2>
                 </Reveal>
                 <Reveal delay={0.1}>
-                  <p className="text-sm sm:text-base text-[#BDBDBD] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#4A556D] leading-relaxed">
                     Everything business owners ask before putting Nila, Ori, Milo, Luma, and Tavi to work.
                   </p>
                 </Reveal>
               </div>
 
-              <div className="rounded-3xl bg-[#080D1C] text-[#F7F4EE] p-6 space-y-4 border border-[#F7F4EE]/12">
+              <div className="rounded-3xl bg-[#F8FAFC] text-[#101B36] p-6 space-y-4 border border-[#101B36]/12">
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#E9CF9F]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0D7A6B]">
                     Highlighted Cookies
                   </p>
-                  <p className="text-xs text-[#F7F4EE]/75 leading-relaxed">
+                  <p className="text-xs text-[#4A556D] leading-relaxed">
                     Five specialised assistants working together inside your flow:
                   </p>
                 </div>
@@ -166,19 +167,18 @@ export const HowItWorksPage: React.FC = () => {
                     <Link
                       key={cookie.id}
                       to={`/cookies#${cookie.id}`}
-                      className="group flex items-center justify-between gap-3 rounded-xl px-3 py-2 border transition-all hover:-translate-y-0.5"
+                      className="group flex items-center justify-between gap-3 rounded-xl bg-white px-3 py-2 border transition-all hover:-translate-y-0.5"
                       style={{
-                        backgroundColor: cookie.onDarkTint,
-                        borderColor: `${cookie.color}45`,
+                        borderColor: `${cookie.color}55`,
                       }}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <CookieOrb color={cookie.color} size="sm" pulse={false} />
-                        <span className="text-sm font-semibold text-[#F7F4EE]">{cookie.name}</span>
+                        <span className="text-sm font-semibold text-[#101B36]">{cookie.name}</span>
                       </div>
                       <span
                         className="text-[11px] font-semibold truncate"
-                        style={{ color: cookie.color }}
+                        style={{ color: cookie.onLightText }}
                       >
                         {cookie.job}
                       </span>
@@ -189,10 +189,10 @@ export const HowItWorksPage: React.FC = () => {
                 <div className="pt-1 flex flex-col gap-2">
                   <Link
                     to="/book-demo"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E9CF9F] px-6 py-3 text-sm font-semibold text-[#101B36] hover:bg-[#F2DFB9] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#101B36] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1A2A52] transition-colors"
                   >
                     Book a demo
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 text-[#E9CF9F]" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -209,16 +209,16 @@ export const HowItWorksPage: React.FC = () => {
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left"
                     >
-                      <span className="text-base sm:text-lg font-semibold text-[#F7F4EE]">{item.question}</span>
+                      <span className="text-base sm:text-lg font-semibold text-[#101B36]">{item.question}</span>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#E9CF9F] shrink-0 transition-transform duration-200 ${
+                        className={`w-5 h-5 text-[#4A556D] shrink-0 transition-transform duration-200 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                         aria-hidden="true"
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-6 pb-5 text-sm sm:text-base text-[#BDBDBD] leading-relaxed border-t border-[#F7F4EE]/10 pt-3.5">
+                      <div className="px-6 pb-5 text-sm sm:text-base text-[#4A556D] leading-relaxed border-t border-[#101B36]/8 pt-3.5">
                         {renderHighlightedFaqAnswer(item.answer)}
                       </div>
                     )}
@@ -229,6 +229,8 @@ export const HowItWorksPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <PageFlowBand currentPath="/how-it-works" showMessageFlow={false} />
     </>
   );
 };

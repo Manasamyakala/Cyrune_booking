@@ -27,32 +27,32 @@ export const ControlMockup: React.FC = () => {
   }[action];
 
   return (
-    <div className="rounded-3xl border border-[#62B6EA]/25 bg-gradient-to-b from-[#1A2B56] to-[#132042] p-7 sm:p-10 text-[#F7F4EE] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.6)]">
-      <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#F7F4EE]/12">
+    <div className="rounded-3xl border border-[#101B36]/14 bg-white p-7 sm:p-10 text-[#101B36] shadow-[0_24px_60px_-24px_rgba(16,27,54,0.18)]">
+      <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#101B36]/10">
         <div className="flex items-center gap-3">
           <CookieOrb color="#62B6EA" size="sm" pulse={false} />
           <div>
-            <p className="text-base font-semibold text-[#F7F4EE]">Ori • Scheduling draft</p>
-            <p className="text-xs text-[#F7F4EE]/65">Sent to your Telegram for approval</p>
+            <p className="text-base font-semibold text-[#101B36]">Ori • Scheduling draft</p>
+            <p className="text-xs text-[#4A556D]">Sent to your Telegram for approval</p>
           </div>
         </div>
         <span
           className="rounded-full px-3.5 py-1 text-xs font-semibold"
           style={{
             backgroundColor: `${feedback.badgeColor}24`,
-            color: feedback.badgeColor,
+            color: '#101B36',
           }}
         >
           {feedback.badge}
         </span>
       </div>
 
-      <div className="my-6 rounded-2xl bg-[#0E1833] p-5 border border-[#F7F4EE]/10 space-y-2.5">
-        <p className="text-xs font-medium text-[#F7F4EE]/60">Customer message:</p>
-        <p className="text-sm sm:text-base text-[#F7F4EE]/95">
+      <div className="my-6 rounded-2xl bg-[#F8FAFC] p-5 border border-[#101B36]/10 space-y-2.5">
+        <p className="text-xs font-medium text-[#4A556D]">Customer message:</p>
+        <p className="text-sm sm:text-base text-[#101B36]">
           &ldquo;Can I move my appointment tomorrow from 4:00 pm to 6:30 pm?&rdquo;
         </p>
-        <p className="text-xs font-medium text-[#62B6EA] pt-2">Suggested reply:</p>
+        <p className="text-xs font-medium text-[#1A71A8] pt-2">Suggested reply:</p>
         <AnimatePresence mode="wait">
           <motion.p
             key={action}
@@ -60,7 +60,7 @@ export const ControlMockup: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.22 }}
-            className="text-sm sm:text-base font-medium text-[#F7F4EE]"
+            className="text-sm sm:text-base font-medium text-[#101B36]"
           >
             {action === 'edit'
               ? '"Of course! I have moved your visit to 6:30 pm tomorrow with Dr. Rao."'
@@ -75,12 +75,12 @@ export const ControlMockup: React.FC = () => {
           onClick={() => setAction('approve')}
           className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-3 text-sm font-semibold transition-all border ${
             action === 'approve'
-              ? 'bg-[#E9CF9F] text-[#101B36] border-[#E9CF9F] shadow-sm'
-              : 'bg-[#101B36]/80 text-[#F7F4EE] border-[#F7F4EE]/12 hover:border-[#F7F4EE]/30'
+              ? 'bg-[#101B36] text-white border-[#101B36] shadow-sm'
+              : 'bg-white text-[#101B36] border-[#101B36]/14 hover:border-[#101B36]/35'
           }`}
         >
           <Check
-            className={`w-4 h-4 ${action === 'approve' ? 'text-[#101B36]' : 'text-[#2FD4BD]'}`}
+            className={`w-4 h-4 ${action === 'approve' ? 'text-[#2FD4BD]' : 'text-[#0D7A6B]'}`}
             aria-hidden="true"
           />
           Approve
@@ -91,12 +91,12 @@ export const ControlMockup: React.FC = () => {
           onClick={() => setAction('edit')}
           className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-3 text-sm font-semibold transition-all border ${
             action === 'edit'
-              ? 'bg-[#E9CF9F] text-[#101B36] border-[#E9CF9F] shadow-sm'
-              : 'bg-[#101B36]/80 text-[#F7F4EE] border-[#F7F4EE]/12 hover:border-[#F7F4EE]/30'
+              ? 'bg-[#101B36] text-white border-[#101B36] shadow-sm'
+              : 'bg-white text-[#101B36] border-[#101B36]/14 hover:border-[#101B36]/35'
           }`}
         >
           <Edit3
-            className={`w-4 h-4 ${action === 'edit' ? 'text-[#101B36]' : 'text-[#E9CF9F]'}`}
+            className={`w-4 h-4 ${action === 'edit' ? 'text-[#E9CF9F]' : 'text-[#85601E]'}`}
             aria-hidden="true"
           />
           Edit
@@ -107,19 +107,19 @@ export const ControlMockup: React.FC = () => {
           onClick={() => setAction('takeover')}
           className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-3 text-sm font-semibold transition-all border ${
             action === 'takeover'
-              ? 'bg-[#E9CF9F] text-[#101B36] border-[#E9CF9F] shadow-sm'
-              : 'bg-[#101B36]/80 text-[#F7F4EE] border-[#F7F4EE]/12 hover:border-[#F7F4EE]/30'
+              ? 'bg-[#101B36] text-white border-[#101B36] shadow-sm'
+              : 'bg-white text-[#101B36] border-[#101B36]/14 hover:border-[#101B36]/35'
           }`}
         >
           <UserCheck
-            className={`w-4 h-4 ${action === 'takeover' ? 'text-[#101B36]' : 'text-[#9D90F2]'}`}
+            className={`w-4 h-4 ${action === 'takeover' ? 'text-[#9D90F2]' : 'text-[#4F42A3]'}`}
             aria-hidden="true"
           />
           Take over
         </button>
       </div>
 
-      <p className="mt-5 text-xs sm:text-sm text-[#F7F4EE]/70 leading-relaxed">{feedback.note}</p>
+      <p className="mt-5 text-xs sm:text-sm text-[#4A556D] leading-relaxed">{feedback.note}</p>
     </div>
   );
 };
